@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{# HF P-02 Login – Figma node 7:493 (no top bar on this screen) #}
+
+{% block title %}Log in{% endblock %}
+{% block topbar %}{% endblock %}
+{% block page_class %}page--narrow page--auth{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <a class="logo logo--dark logo--large" href="/">laik-e</a>
+  <h1 class="text-display">Welcome back</h1>
+
+  <!-- novalidate: our JavaScript shows its own, clearer error messages -->
+  <form class="stack" id="login-form" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input class="input" id="email" name="email" type="email"
+             autocomplete="email" inputmode="email" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input class="input" id="password" name="password" type="password"
+             autocomplete="current-password" required>
+    </div>
+
+    <!-- role="alert": screen readers read the error out as soon as it appears -->
+    <div class="form-error" id="form-error" role="alert" hidden>
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#ban"></use></svg>
+      <span id="form-error-text"></span>
+    </div>
+
+    <button class="btn btn--primary" type="submit">Log in</button>
+  </form>
+
+  <p class="text-center">
+    <span class="text-muted">New to laik-e?</span>
+    <a class="text-label link" href="/register">Create an account</a>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/login.js') }}"></script>
+{% endblock %}

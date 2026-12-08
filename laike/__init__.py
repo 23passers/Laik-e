@@ -5,11 +5,11 @@ This file contains the "application factory": a function that builds and
 configures the Flask app. Using a factory (instead of one global `app`)
 means the tests can create a fresh app with its own temporary database.
 
-Run it with:  flask --app laike run --debug
+Run it with:  flask --app laike run --debug --port 5001
 """
 import os
 
-from flask import Flask
+from flask import Flask, g, jsonify, render_template, request
 
 
 def create_app(test_config=None):
@@ -40,16 +40,31 @@ def create_app(test_config=None):
     from . import db
     db.init_app(app)
 
+    # Load the logged-in user (if any) before every request
+    from .auth import home_url, load_logged_in_user
+    app.before_request(load_logged_in_user)
+
     # Blueprints group related routes together.
     from . import pages, api
     app.register_blueprint(pages.bp)   # HTML pages
     app.register_blueprint(api.bp)     # JSON API used by the JavaScript
 
-    # Makes "menu_items" available in every template (the side menu).
+    # Values every template can use: the user, their menu and home page.
     from .menus import menu_for
 
     @app.context_processor
-    def inject_menu():
-        return {"menu_items": menu_for(None)}
+    def inject_globals():
+        user = g.get("user")
+        return {
+            "current_user": user,
+            "menu_items": menu_for(user["role"] if user else None),
+            "home_link": home_url(user) if user else "/",
+        }
+
+    @app.errorhandler(404)
+    def not_found(error):
+        if request.path.startswith("/api/"):
+            return jsonify(error="Not found."), 404
+        return render_template("errors/404.html"), 404
 
     return app

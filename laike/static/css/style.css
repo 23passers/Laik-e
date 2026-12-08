@@ -36,6 +36,10 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Anything with the "hidden" attribute stays hidden, even if a class
+   gives it display: flex (the JavaScript shows/hides things this way). */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--mist);
@@ -307,7 +311,104 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(to right, #8AB870, #6B9952);
 }
 
-/* ---------- 10. Landing page ---------- */
+/* ---------- 10. Forms (Figma: login, register, profile) ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font: 700 14px/20px var(--font-body); }
+
+.input {
+  height: 50px;
+  padding: 0 16px;
+  border: 2px solid #E2D9E5;            /* "Line" colour in Figma */
+  border-radius: var(--radius-box);
+  background: var(--white);
+  color: var(--aubergine);
+  font: 400 16px/24px var(--font-body); /* 16 px also stops iPhones zooming in */
+  width: 100%;
+}
+.input::placeholder { color: var(--plum-grey); }
+.input:focus-visible { outline: 3px solid var(--aubergine); outline-offset: 1px; }
+
+/* Error box under a form (Figma login: white box with a ban icon) */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-box);
+  background: var(--white);
+  font: 700 14px/20px var(--font-body);
+}
+.form-error[hidden] { display: none; }
+.form-error .icon { color: var(--danger); }
+
+/* Member / Producer switch (radio buttons styled as a toggle) */
+.segmented { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.segmented legend { padding: 0; margin-bottom: 16px; }
+.segmented__options {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--white);
+  border: 1.5px solid #E2D9E5;
+  border-radius: var(--radius-pill);
+}
+.segmented__options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmented__options label {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: var(--radius-pill);
+  font: 700 14px/20px var(--font-body);
+  cursor: pointer;
+}
+.segmented__options input:checked + label { background: var(--aubergine); color: var(--lemon); }
+.segmented__options input:focus-visible + label { outline: 3px solid var(--aubergine); outline-offset: 2px; }
+
+.text-center { text-align: center; }
+.link { color: var(--aubergine); text-decoration: underline; }
+
+/* ---------- 11. Pieces added in step 2 ---------- */
+.page--narrow { max-width: 480px; }
+.page--auth { padding-top: 80px; }
+.logo--large { font-size: 40px; line-height: 34px; }
+
+.pill-link--filled { background: var(--lemon); color: var(--aubergine); gap: 6px; border-color: var(--lemon); }
+.role-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--lemon);
+  font: 400 12px/16px var(--font-body);
+}
+
+/* "Log out" sits at the bottom of the menu */
+.drawer__logout {
+  margin-top: auto;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.stack--tight { gap: 6px; align-items: flex-start; }
+.profile-head { display: flex; align-items: center; gap: 14px; }
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--lemon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 28px/1 var(--font-heading);
+}
+.badge--outline { background: var(--white); border: 1.5px solid #E2D9E5; color: var(--aubergine); }
+
+/* ---------- 12. Landing page ---------- */
 .landing { display: flex; flex-direction: column; gap: 28px; }
 
 .week-steps {
@@ -345,7 +446,8 @@ img { max-width: 100%; display: block; }
     gap: 48px;
     align-items: start;
   }
-  .landing__intro .btn { width: 100%; }
+  .landing__intro .btn,
+  .page--narrow .btn { width: 100%; }
   .photo--farm { height: 260px; }
 }
 

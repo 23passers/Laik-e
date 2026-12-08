@@ -53,3 +53,33 @@ function escapeHtml(text) {
   div.textContent = text == null ? "" : String(text);
   return div.innerHTML;
 }
+
+/*
+ * Small helpers for forms.
+ */
+const forms = {
+  // All the form's fields as an object: { email: "...", password: "..." }
+  values(form) {
+    return Object.fromEntries(new FormData(form).entries());
+  },
+
+  // Shows a message in the form's error box (or hides it if message is empty)
+  showError(message) {
+    const box = document.getElementById("form-error");
+    if (!box) return;
+    document.getElementById("form-error-text").textContent = message || "";
+    box.hidden = !message;
+  },
+
+  // Disables the button while a request is running, so it is not sent twice
+  setBusy(button, busy, busyText) {
+    if (busy) {
+      button.dataset.label = button.textContent;
+      button.textContent = busyText || "Please wait…";
+      button.disabled = true;
+    } else {
+      button.textContent = button.dataset.label || button.textContent;
+      button.disabled = false;
+    }
+  },
+};

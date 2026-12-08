@@ -25,6 +25,7 @@ points, and administrators keep the platform safe.
 laik-e/
 ├── laike/                  the application
 │   ├── __init__.py         create_app(): builds and configures Flask
+│   ├── auth.py             login sessions, @role_required, password rules
 │   ├── db.py               database connection + init-db / seed-db commands
 │   ├── schema.sql          all the tables
 │   ├── seed.py             demo data (users, products, orders)
@@ -56,7 +57,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 flask --app laike seed-db
-flask --app laike run --debug
+flask --app laike run --debug --port 5001
 ```
 
 ### Windows (PowerShell)
@@ -66,15 +67,16 @@ py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 flask --app laike seed-db
-flask --app laike run --debug
+flask --app laike run --debug --port 5001
 ```
 
 If PowerShell refuses to run `Activate.ps1`, run this once and try again:
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
-Then open **http://127.0.0.1:5000** in a browser.
+Then open **http://127.0.0.1:5001** in a browser.
+(Port 5001 is used because on macOS port 5000 is taken by AirPlay Receiver.)
 Next time you only need to activate the environment (`source .venv/bin/activate`
-or `.venv\Scripts\Activate.ps1`) and run `flask --app laike run --debug`.
+or `.venv\Scripts\Activate.ps1`) and run `flask --app laike run --debug --port 5001`.
 
 `flask --app laike seed-db` deletes all data and recreates the demo data.
 `flask --app laike init-db` creates empty tables instead.
@@ -98,8 +100,8 @@ laik-e follows a weekly cycle: producers publish on Monday–Tuesday (FR-5) and
 members order until Wednesday 23:59 (FR-13). To test every feature on any day,
 start the app with demo mode on, which switches these rules off:
 
-- macOS: `LAIKE_DEMO_MODE=1 flask --app laike run --debug`
-- Windows (PowerShell): `$env:LAIKE_DEMO_MODE="1"; flask --app laike run --debug`
+- macOS: `LAIKE_DEMO_MODE=1 flask --app laike run --debug --port 5001`
+- Windows (PowerShell): `$env:LAIKE_DEMO_MODE="1"; flask --app laike run --debug --port 5001`
 
 ## Running the tests
 
@@ -117,7 +119,15 @@ pytest
 - **Cross-site scripting:** the JavaScript escapes database text before
   showing it (`escapeHtml` in `static/js/api.js`); Jinja templates escape
   automatically.
-- **Session cookie:** `HttpOnly` and `SameSite=Lax`.
+- **Session cookie:** signed with `SECRET_KEY`, `HttpOnly` and `SameSite=Lax`;
+  the session is cleared and recreated at login (session fixation).
+- **Authorisation:** every page and API route declares which roles may use it
+  (`@role_required`); other roles get 403, visitors are sent to the login page.
+- **Blocked users** cannot log in, and are logged out on their next request.
+- **Login errors** do not reveal whether an email has an account.
+- **CSRF:** the API only accepts changes sent as JSON, which other websites
+  cannot send with the user's cookie.
+- **Open redirects:** after login, only addresses on laik-e are followed.
 
 ## Use of generative AI
 

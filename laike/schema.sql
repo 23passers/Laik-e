@@ -26,6 +26,7 @@ CREATE TABLE users (
     name          TEXT    NOT NULL,
     email         TEXT    NOT NULL UNIQUE COLLATE NOCASE,
     password_hash TEXT    NOT NULL,
+    phone         TEXT,
     role          TEXT    NOT NULL
                   CHECK (role IN ('member', 'producer', 'transporter', 'admin')),
     status        TEXT    NOT NULL DEFAULT 'active'

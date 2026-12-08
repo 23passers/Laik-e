@@ -1,3 +1,4 @@
+{% set icons = url_for('static', filename='img/icons.svg') %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,27 +21,44 @@
   <!-- Keyboard users can jump straight past the top bar (accessibility) -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  {% block topbar %}
   <header class="topbar">
     <div class="topbar__inner">
       <button class="icon-button" type="button" id="menu-open"
               aria-label="Open menu" aria-controls="side-menu" aria-expanded="false">
-        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#menu"></use></svg>
+        <svg class="icon" aria-hidden="true"><use href="{{ icons }}#menu"></use></svg>
       </button>
-      <a class="logo" href="/">laik-e</a>
+      <!-- The logo always returns to the home screen of the user's role -->
+      <a class="logo" href="{{ home_link }}">laik-e</a>
       <span class="topbar__spacer"></span>
-      {% block topbar_right %}{% endblock %}
+      {% block topbar_right %}
+        {% if not current_user %}
+          <a class="pill-link" href="/login">Log in</a>
+        {% elif current_user.role == "member" %}
+          <a class="pill-link pill-link--filled" href="/basket">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="{{ icons }}#basket"></use></svg>
+            <span id="basket-count">0</span>
+            <span class="visually-hidden">items in your basket</span>
+          </a>
+        {% else %}
+          <span class="pill-link">{{ current_user.role | capitalize }}</span>
+        {% endif %}
+      {% endblock %}
     </div>
   </header>
+  {% endblock %}
 
   <!-- Side menu (drawer). Hidden until the menu icon is pressed. -->
   <div class="drawer" id="side-menu" hidden>
     <nav class="drawer__panel" aria-label="Main menu">
       <div class="drawer__head">
         <span class="logo logo--dark">laik-e</span>
-        {% block role_tag %}{% endblock %}
+        {% if current_user %}
+          <span class="role-tag">{{ current_user.role | capitalize }}</span>
+        {% endif %}
         <button class="icon-button icon-button--dark drawer__close" type="button"
                 id="menu-close" aria-label="Close menu">
-          <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#x"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="{{ icons }}#x"></use></svg>
         </button>
       </div>
       <ul class="drawer__list">
@@ -48,18 +66,24 @@
         <li>
           <a class="drawer__item" href="{{ url }}"
              {% if request.path == url %}aria-current="page"{% endif %}>
-            <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#{{ icon }}"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="{{ icons }}#{{ icon }}"></use></svg>
             {{ label }}
           </a>
         </li>
         {% endfor %}
       </ul>
+      {% if current_user %}
+        <button class="drawer__item drawer__item--danger drawer__logout js-logout" type="button">
+          <svg class="icon" aria-hidden="true"><use href="{{ icons }}#log-out"></use></svg>
+          Log out
+        </button>
+      {% endif %}
     </nav>
     <!-- Tapping the dark area closes the menu (as in the prototype) -->
     <div class="drawer__backdrop" id="menu-backdrop"></div>
   </div>
 
-  <main id="main" class="page" tabindex="-1">
+  <main id="main" class="page {% block page_class %}{% endblock %}" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
 

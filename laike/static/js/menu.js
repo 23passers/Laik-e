@@ -1,9 +1,21 @@
 /*
- * menu.js – opens and closes the side menu (drawer).
+ * menu.js – opens and closes the side menu (drawer), and handles every
+ * "Log out" button (in the menu and on the profile page).
  * Works with the mouse, touch and keyboard:
  *   - menu icon opens it, X / dark area / Esc closes it
  *   - focus moves into the menu when it opens and back when it closes
  */
+document.querySelectorAll(".js-logout").forEach((button) => {
+  button.addEventListener("click", async () => {
+    try {
+      const result = await api.send("POST", "/api/auth/logout", {});
+      window.location.href = result.redirect;
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+});
+
 (function () {
   const drawer = document.getElementById("side-menu");
   const openBtn = document.getElementById("menu-open");

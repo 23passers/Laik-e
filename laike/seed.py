@@ -30,23 +30,24 @@ def seed(db):
     # passwords slow for an attacker too).
     pw = generate_password_hash(DEMO_PASSWORD)
 
-    def add_user(name, email, role, status="active"):
+    def add_user(name, email, role, status="active", phone=None):
         cur = db.execute(
-            "INSERT INTO users (name, email, password_hash, role, status)"
-            " VALUES (?, ?, ?, ?, ?)",
-            (name, email, pw, role, status),
+            "INSERT INTO users (name, email, password_hash, phone, role, status)"
+            " VALUES (?, ?, ?, ?, ?, ?)",
+            (name, email, pw, phone, role, status),
         )
         return cur.lastrowid
 
     # ---- Users (one per persona + a few extra) ----------------------
     admin = add_user("Eric Karampetian", "admin@laik-e.test", "admin")
-    mpampis = add_user("Mpampis Tzokas", "producer@laik-e.test", "producer")
+    mpampis = add_user("Mpampis Tzokas", "producer@laik-e.test", "producer", phone="6900 000 001")
     maria = add_user("Maria Lykou", "maria@laik-e.test", "producer")
     kostas = add_user("Kostas Dimou", "kostas@laik-e.test", "producer")
     fake = add_user("Fake Farm Ltd", "fake@laik-e.test", "producer", "blocked")
-    elena = add_user("Elena Papazekou", "member@laik-e.test", "member")
+    elena = add_user("Elena Papazekou", "member@laik-e.test", "member", phone="6900 000 002")
     giorgos = add_user("Giorgos Kanellos", "giorgos@laik-e.test", "member")
-    stamatis = add_user("Stamatis Giozoglou", "transporter@laik-e.test", "transporter")
+    stamatis = add_user("Stamatis Giozoglou", "transporter@laik-e.test", "transporter",
+                        phone="6900 000 003")
 
     # ---- Producer profiles (farm details + map position) -------------
     profiles = [

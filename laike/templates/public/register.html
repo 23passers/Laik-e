@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{# HF P-03 Register – Figma node 7:515 #}
+
+{% block title %}Create account{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<form class="stack" id="register-form" novalidate>
+  <h1 class="text-display">Create account</h1>
+
+  <!-- The Member/Producer switch is a pair of radio buttons styled as a
+       toggle, so it works with a keyboard and screen readers too. -->
+  <fieldset class="segmented">
+    <legend class="text-label text-muted">I want to join as</legend>
+    <div class="segmented__options">
+      <input type="radio" id="role-member" name="role" value="member" checked>
+      <label for="role-member">Member</label>
+      <input type="radio" id="role-producer" name="role" value="producer">
+      <label for="role-producer">Producer</label>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="name">Full name</label>
+    <input class="input" id="name" name="name" autocomplete="name" required maxlength="80">
+  </div>
+
+  <!-- Only shown when "Producer" is selected -->
+  <div class="stack" id="producer-fields" hidden>
+    <div class="field">
+      <label for="farm_name">Farm name</label>
+      <input class="input" id="farm_name" name="farm_name" maxlength="80">
+    </div>
+    <div class="field">
+      <label for="location">Village or town</label>
+      <input class="input" id="location" name="location" maxlength="80">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input class="input" id="email" name="email" type="email"
+           autocomplete="email" inputmode="email" required maxlength="120">
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input class="input" id="password" name="password" type="password"
+           autocomplete="new-password" required minlength="8"
+           aria-describedby="password-hint">
+    <span class="text-caption text-muted" id="password-hint">At least 8 characters.</span>
+  </div>
+
+  <p class="text-body text-muted">Transporter and administrator accounts are created by laik-e.</p>
+
+  <div class="form-error" id="form-error" role="alert" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#ban"></use></svg>
+    <span id="form-error-text"></span>
+  </div>
+
+  <button class="btn btn--primary" type="submit">Create account</button>
+
+  <p class="text-center">
+    <span class="text-muted">Already have an account?</span>
+    <a class="text-label link" href="/login">Log in</a>
+  </p>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/register.js') }}"></script>
+{% endblock %}
