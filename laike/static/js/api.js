@@ -55,6 +55,28 @@ function escapeHtml(text) {
 }
 
 /*
+ * Small helpers for showing data.
+ */
+const ui = {
+  // Role badge: white pill with a grey border (Figma "Badge/MEMBER")
+  roleBadge(role) {
+    return `<span class="badge badge--outline">${escapeHtml(role)}</span>`;
+  },
+
+  // Status badge: the colour AND the word, never colour alone (accessibility)
+  statusBadge(status) {
+    const css = status === "blocked" ? "badge--blocked" : "badge--delivered";
+    return `<span class="badge ${css}">${escapeHtml(status)}</span>`;
+  },
+
+  // "2026-11-02 10:00:00" -> "2 Nov 2026"
+  formatDate(sqliteDate) {
+    const date = new Date(String(sqliteDate).replace(" ", "T"));
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  },
+};
+
+/*
  * Small helpers for forms.
  */
 const forms = {

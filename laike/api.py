@@ -8,39 +8,15 @@ This file holds the general routes and the account routes
 (register, login, logout, profile). Feature routes are added
 step by step.
 """
-from flask import Blueprint, g, jsonify, request, session
+from flask import Blueprint, g, jsonify, session
 
 from . import schedule
 from .auth import (hash_password, home_url, password_matches, role_required,
                    safe_next_url, validate_email, validate_password)
+from .helpers import json_body as _json, text_field as _text
 from .db import get_db
 
 bp = Blueprint("api", __name__, url_prefix="/api")
-
-
-@bp.before_request
-def require_json_for_changes():
-    """
-    CSRF protection.
-    A malicious website can make your browser submit a normal HTML form to
-    laik-e, and the browser would attach your login cookie. But an HTML form
-    can NOT send a JSON body to another site without the browser blocking it.
-    So every request that changes data must be JSON, or it is refused.
-    """
-    if request.method in ("POST", "PUT", "PATCH", "DELETE") and not request.is_json:
-        return jsonify(error="Requests must be sent as JSON."), 415
-
-
-def _json():
-    """The request body as a dictionary (empty if missing or invalid)."""
-    data = request.get_json(silent=True)
-    return data if isinstance(data, dict) else {}
-
-
-def _text(data, key, max_length=200):
-    """A trimmed text field from the request, or '' if missing."""
-    value = data.get(key)
-    return value.strip()[:max_length] if isinstance(value, str) else ""
 
 
 def _login(user_id):

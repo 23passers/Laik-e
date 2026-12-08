@@ -70,6 +70,20 @@ def load_logged_in_user():
     g.user = user
 
 
+def require_json_for_changes():
+    """
+    CSRF protection (runs before every request, registered in create_app).
+    A malicious website can make your browser submit a normal HTML form to
+    laik-e, and the browser would attach your login cookie. But an HTML form
+    can NOT send a JSON body to another site without the browser blocking it.
+    So every API request that changes data must be JSON, or it is refused.
+    """
+    if (request.path.startswith("/api/")
+            and request.method in ("POST", "PUT", "PATCH", "DELETE")
+            and not request.is_json):
+        return jsonify(error="Requests must be sent as JSON."), 415
+
+
 def home_url(user=None):
     user = user if user is not None else g.get("user")
     return HOME_FOR_ROLE[user["role"]] if user else "/"

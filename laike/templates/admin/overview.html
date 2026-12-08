@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{# HF AD-01 Admin Home – Figma node 7:279 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Overview</h1>
+
+  <!-- Numbers are filled in by admin_overview.js -->
+  <ul class="stat-grid" aria-label="laik-e in numbers">
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#user"></use></svg>
+      <span class="stat-card__number" id="stat-members">–</span>
+      <span class="text-caption text-muted">Members</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#basket"></use></svg>
+      <span class="stat-card__number" id="stat-producers">–</span>
+      <span class="text-caption text-muted">Producers</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#truck"></use></svg>
+      <span class="stat-card__number" id="stat-transporters">–</span>
+      <span class="text-caption text-muted">Transporters</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#ban"></use></svg>
+      <span class="stat-card__number" id="stat-blocked">–</span>
+      <span class="text-caption text-muted">Blocked</span>
+    </li>
+  </ul>
+
+  <a class="btn btn--primary" href="/admin/users">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#user"></use></svg>
+    View all users
+  </a>
+
+  <h2 class="text-heading">Newest accounts</h2>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <ul class="card-list" id="newest-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/admin_overview.js') }}"></script>
+{% endblock %}

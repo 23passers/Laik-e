@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{# HF AD-03 User Details (7:396 / 28:382) and AD-04 Confirm Block (7:436) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}User details{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<div class="stack" id="user-details" data-user-id="{{ user_id }}">
+  <a class="text-label link" href="/admin/users">← All users</a>
+  <h1 class="text-display">User details</h1>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <div class="stack" id="details" hidden>
+    <div class="profile-head">
+      <div class="avatar avatar--grey" aria-hidden="true" id="avatar"></div>
+      <div class="stack stack--tight">
+        <p class="text-title" id="user-name"></p>
+        <div class="badge-row" id="user-badges"></div>
+      </div>
+    </div>
+
+    <dl class="info-list">
+      <div class="info-card"><dt>Email</dt><dd id="user-email"></dd></div>
+      <div class="info-card"><dt>Phone</dt><dd id="user-phone"></dd></div>
+      <div class="info-card"><dt>Joined</dt><dd id="user-joined"></dd></div>
+      <div class="info-card"><dt>Activity</dt><dd id="user-activity"></dd></div>
+    </dl>
+
+    <p class="notice notice--success" id="action-message" role="status" hidden></p>
+
+    <button class="btn btn--danger" type="button" id="block-button" hidden>
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#ban"></use></svg>
+      Block user
+    </button>
+    <button class="btn btn--secondary" type="button" id="unblock-button" hidden>Unblock user</button>
+    <p class="text-body text-muted" id="status-help"></p>
+  </div>
+</div>
+
+<!-- Confirmation before blocking (FR-22 / story A-2).
+     <dialog> is built into the browser: it traps keyboard focus inside,
+     closes with Esc, and is announced as a dialog by screen readers. -->
+<dialog class="dialog" id="confirm-block" aria-labelledby="confirm-title">
+  <div class="stack">
+    <svg class="icon dialog__icon" aria-hidden="true"><use href="{{ icons }}#ban"></use></svg>
+    <h2 class="text-heading text-center" id="confirm-title">Block this user?</h2>
+    <div class="dialog__facts">
+      <p>Name: <span id="confirm-name"></span></p>
+      <p>Role: <span id="confirm-role"></span></p>
+    </div>
+    <p class="text-body text-muted">They will not be able to log in until you unblock them.</p>
+    <div class="dialog__actions">
+      <button class="btn btn--secondary" type="button" id="confirm-cancel">Cancel</button>
+      <button class="btn btn--danger" type="button" id="confirm-ok">Block</button>
+    </div>
+  </div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/admin_user_details.js') }}"></script>
+{% endblock %}

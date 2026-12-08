@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{# HF AD-02 All Users – Figma node 7:336 (FR-21) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}All users{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">All users</h1>
+
+  <form class="stack" id="filters" role="search" onsubmit="return false">
+    <div class="search-field">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#search"></use></svg>
+      <label class="visually-hidden" for="q">Search users</label>
+      <input id="q" name="q" type="search" placeholder="Search by name or email"
+             autocomplete="off" maxlength="80">
+    </div>
+
+    <!-- Real <select> menus styled as the chips of the design -->
+    <div class="chip-row">
+      <label class="visually-hidden" for="role">Filter by role</label>
+      <select class="chip-select" id="role" name="role">
+        <option value="">All roles</option>
+        <option value="member">Members</option>
+        <option value="producer">Producers</option>
+        <option value="transporter">Transporters</option>
+        <option value="admin">Administrators</option>
+      </select>
+      <label class="visually-hidden" for="status">Filter by status</label>
+      <select class="chip-select" id="status" name="status">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="blocked">Blocked</option>
+      </select>
+    </div>
+  </form>
+
+  <!-- aria-live: screen readers announce the new count after each search -->
+  <p class="text-caption text-muted" id="result-count" aria-live="polite"></p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <ul class="card-list" id="user-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/admin_users.js') }}"></script>
+{% endblock %}

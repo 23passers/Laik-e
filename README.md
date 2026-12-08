@@ -32,7 +32,9 @@ laik-e/
 │   ├── schedule.py         the weekly rules (publish Mon–Tue, order until Wed)
 │   ├── menus.py            side menu items per role
 │   ├── pages.py            routes that return HTML pages
-│   ├── api.py              routes that return JSON (used by the JavaScript)
+│   ├── api.py              JSON API: general + accounts (login, register, profile)
+│   ├── api_admin.py        JSON API: administrator (users, block, unblock)
+│   ├── helpers.py          small shared helpers for the API
 │   ├── templates/          HTML templates (base layout + one per page)
 │   └── static/
 │       ├── css/style.css   all styles (design tokens from Figma)

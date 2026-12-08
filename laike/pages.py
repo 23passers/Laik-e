@@ -46,6 +46,27 @@ def profile():
     return render_template("shared/profile.html")
 
 
+# --------------------------------------------------- administrator pages
+
+@bp.get("/admin")
+@role_required("admin")
+def admin_overview():
+    return render_template("admin/overview.html")
+
+
+@bp.get("/admin/users")
+@role_required("admin")
+def admin_users():
+    return render_template("admin/users.html")
+
+
+@bp.get("/admin/users/<int:user_id>")
+@role_required("admin")
+def admin_user_details(user_id):
+    # The page's JavaScript reads the id from data-user-id and loads the user
+    return render_template("admin/user_details.html", user_id=user_id)
+
+
 # ------------------------------------------------- pages built in later steps
 # Until a page is built it shows a "coming soon" placeholder, but it is
 # already protected, so the role rules can be tested for every page now.
@@ -65,8 +86,6 @@ PLACEHOLDERS = {
     "/transporter": ("transporter", "Friday route"),
     "/transporter/ready": ("transporter", "Ready orders"),
     "/transporter/transit": ("transporter", "In transit"),
-    "/admin": ("admin", "Overview"),
-    "/admin/users": ("admin", "All users"),
 }
 
 
