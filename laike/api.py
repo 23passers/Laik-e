@@ -9,11 +9,10 @@ This file holds the general routes and the account routes
 step by step.
 """
 from flask import Blueprint, g, jsonify, request, session
-from werkzeug.security import check_password_hash, generate_password_hash
 
 from . import schedule
-from .auth import (home_url, role_required, safe_next_url,
-                   validate_email, validate_password)
+from .auth import (hash_password, home_url, password_matches, role_required,
+                   safe_next_url, validate_email, validate_password)
 from .db import get_db
 
 bp = Blueprint("api", __name__, url_prefix="/api")
@@ -93,7 +92,7 @@ def register():
 
     user_id = db.execute(
         "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)",
-        (name, email, generate_password_hash(password), role),
+        (name, email, hash_password(password), role),
     ).lastrowid
     if role == "producer":
         db.execute(
@@ -119,8 +118,7 @@ def login():
 
     # The same message for "no such email" and "wrong password", so nobody
     # can use the login form to find out which emails have an account.
-    if user is None or not isinstance(password, str) \
-            or not check_password_hash(user["password_hash"], password):
+    if user is None or not password_matches(user["password_hash"], password):
         return jsonify(error="Wrong email or password. Try again."), 401
 
     # FR-22: a blocked user cannot log in
@@ -177,13 +175,13 @@ def update_me():
         # unlocked and logged in cannot lock you out of your account.
         stored = db.execute("SELECT password_hash FROM users WHERE id = ?",
                             (g.user["id"],)).fetchone()
-        if not check_password_hash(stored["password_hash"], current_password):
+        if not password_matches(stored["password_hash"], current_password):
             return jsonify(error="Your current password is not correct."), 400
         error = validate_password(new_password)
         if error:
             return jsonify(error=error), 400
         db.execute("UPDATE users SET password_hash = ? WHERE id = ?",
-                   (generate_password_hash(new_password), g.user["id"]))
+                   (hash_password(new_password), g.user["id"]))
 
     db.execute("UPDATE users SET name = ?, email = ?, phone = ? WHERE id = ?",
                (name, email, phone or None, g.user["id"]))

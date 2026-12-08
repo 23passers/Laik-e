@@ -15,6 +15,7 @@ import functools
 import re
 
 from flask import g, jsonify, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import get_db
 
@@ -27,6 +28,24 @@ HOME_FOR_ROLE = {
     "transporter": "/transporter",
     "admin": "/admin",
 }
+
+# Password hashing method.
+# Werkzeug's default is "scrypt", but some Python builds (for example the
+# Python that comes with macOS) do not include scrypt and crash with
+# "module 'hashlib' has no attribute 'scrypt'". PBKDF2 with SHA-256 is
+# available in every Python, is a recognised standard for storing passwords
+# (NIST SP 800-132, OWASP), and Werkzeug runs it 1,000,000 times per hash
+# with a random salt, which makes guessing passwords very slow.
+PASSWORD_METHOD = "pbkdf2:sha256"
+
+
+def hash_password(password):
+    return generate_password_hash(password, method=PASSWORD_METHOD)
+
+
+def password_matches(stored_hash, password):
+    return isinstance(password, str) and check_password_hash(stored_hash, password)
+
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MIN_PASSWORD_LENGTH = 8

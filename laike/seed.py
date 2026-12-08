@@ -13,7 +13,7 @@ The ".test" domain is reserved for testing, so these can never be real emails.
 """
 from datetime import datetime, timedelta
 
-from werkzeug.security import generate_password_hash
+from .auth import hash_password
 
 DEMO_PASSWORD = "Demo1234!"
 
@@ -28,7 +28,7 @@ def _ago(days, hour=10):
 def seed(db):
     # Hash once and reuse: hashing is slow on purpose (it makes guessing
     # passwords slow for an attacker too).
-    pw = generate_password_hash(DEMO_PASSWORD)
+    pw = hash_password(DEMO_PASSWORD)
 
     def add_user(name, email, role, status="active", phone=None):
         cur = db.execute(

@@ -91,3 +91,18 @@ def test_seed_db_command(runner, monkeypatch):
     result = runner.invoke(args=["seed-db"])
     assert "demo data" in result.output
     assert called
+
+
+def test_hashing_works_without_scrypt(monkeypatch):
+    """
+    Regression test: the Python that comes with macOS has no hashlib.scrypt,
+    which crashed 'flask seed-db'. Passwords must hash without it.
+    """
+    import hashlib
+    from laike.auth import hash_password, password_matches
+
+    monkeypatch.delattr(hashlib, "scrypt", raising=False)
+    stored = hash_password("secret123")
+    assert stored.startswith("pbkdf2:sha256")
+    assert password_matches(stored, "secret123")
+    assert not password_matches(stored, "wrong")
