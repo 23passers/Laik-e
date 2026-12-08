@@ -1,0 +1,355 @@
+/* =====================================================================
+   laik-e – styles
+   Colours, fonts and sizes come from the Figma design (A1 report, ch. 3).
+   Mobile first: the base styles are for phones (375 px); the media queries
+   at the bottom adapt the layout for tablets and desktops (NFR-1).
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (from the Figma styles) ---------- */
+:root {
+  --aubergine: #3E1F47;   /* main colour: top bar, headings, buttons */
+  --lemon: #F2DC5D;       /* accent: logo, button text, basket counter */
+  --leaf: #2E6B47;        /* success / delivered */
+  --mist: #F7F4F8;        /* page background */
+  --plum-grey: #5E5862;   /* secondary text */
+  --white: #FFFFFF;
+  --danger: #B3261E;      /* block user, log out, errors */
+
+  /* Order status badges: colour + text, never colour alone (accessibility) */
+  --pending-bg: #FFF1D6;   --pending-text: #8A5A00;
+  --ready-bg: #E3EEFA;     --ready-text: #1F5FA8;
+  --pickedup-bg: #F2DC5D;  --pickedup-text: #3E1F47;
+  --delivered-bg: #E4F1E4; --delivered-text: #2E6B47;
+  --overlay: rgba(61, 31, 71, 0.55);
+
+  --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-box: 14px;
+  --radius-pill: 99px;
+  --page-padding: 16px;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--aubergine);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+}
+body.no-scroll { overflow: hidden; }
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Visible focus outline for keyboard users (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid var(--aubergine);
+  outline-offset: 2px;
+}
+.topbar :focus-visible { outline-color: var(--lemon); }
+
+/* Respect users who turn animations off in their phone settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--lemon);
+  color: var(--aubergine);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+.skip-link:focus { top: 12px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 3. Typography scale (A1 report, section 3.3) ---------- */
+.text-display { font: 800 28px/34px var(--font-heading); }
+.text-heading { font: 800 22px/28px var(--font-heading); }
+.text-title   { font: 600 18px/24px var(--font-heading); }
+.text-body    { font: 400 16px/24px var(--font-body); }
+.text-label   { font: 700 14px/20px var(--font-body); }
+.text-caption { font: 400 12px/16px var(--font-body); }
+.text-muted   { color: var(--plum-grey); }
+
+/* ---------- 4. Icons ---------- */
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon--sm { width: 16px; height: 16px; }
+.icon--md { width: 20px; height: 20px; }
+
+/* ---------- 5. Top bar ---------- */
+.topbar {
+  background: var(--aubergine);
+  color: var(--lemon);
+  border-radius: 0 0 22px 22px;
+}
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px var(--page-padding);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.topbar__spacer { flex: 1; }
+
+.logo {
+  font: 800 26px/28px var(--font-heading);
+  color: var(--lemon);
+  text-decoration: none;
+}
+.logo--dark { color: var(--aubergine); }
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 44x44 tap area around a 24 px icon (WCAG 2.5.8 asks for at least 24x24) */
+  width: 44px;
+  height: 44px;
+  margin: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lemon);
+  cursor: pointer;
+  border-radius: 12px;
+}
+.icon-button--dark { color: var(--aubergine); }
+
+/* Small outlined pill in the top bar ("Log in", role name) */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1.5px solid var(--lemon);
+  border-radius: var(--radius-pill);
+  color: var(--lemon);
+  font: 700 14px/20px var(--font-body);
+  text-decoration: none;
+}
+
+/* ---------- 6. Side menu (drawer) ---------- */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+}
+.drawer[hidden] { display: none; }
+.drawer__panel {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-width: 85vw;
+  height: 100%;
+  padding: 28px 20px;
+  background: var(--white);
+  border-radius: 0 24px 24px 0;
+  overflow-y: auto;
+  animation: drawer-in 0.25s ease-out;   /* "slides in from the left" */
+}
+.drawer__backdrop {
+  flex: 1;
+  background: var(--overlay);
+  animation: fade-in 0.25s ease-out;     /* "dissolve" */
+}
+.drawer__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+.drawer__close { margin-left: auto; }
+.drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drawer__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  color: var(--aubergine);
+  text-decoration: none;
+}
+.drawer__item .icon { width: 22px; height: 22px; }
+.drawer__item:hover,
+.drawer__item[aria-current="page"] { background: var(--mist); }
+.drawer__item--danger {
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes fade-in   { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- 7. Page layout ---------- */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px var(--page-padding) 28px;
+}
+.page:focus { outline: none; }
+
+/* Vertical stack with the 16 px gap used on every screen */
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- 8. Buttons (A1 report, section 3.5) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;              /* large touch target (section 5.2) */
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font: 700 14px/20px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+}
+.btn--primary   { background: var(--aubergine); color: var(--lemon); }
+.btn--secondary { background: var(--white); color: var(--aubergine); border-color: var(--aubergine); }
+.btn--danger    { background: var(--danger); color: var(--white); }
+.btn--small     { min-height: 40px; padding: 0 14px; width: auto; }
+.btn:disabled   { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- 9. Cards, chips, badges, notices ---------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font: 700 14px/20px var(--font-body);
+}
+.chip--lemon { background: var(--lemon); color: var(--aubergine); }
+
+.badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge--pending   { background: var(--pending-bg);   color: var(--pending-text); }
+.badge--ready     { background: var(--ready-bg);     color: var(--ready-text); }
+.badge--picked_up { background: var(--pickedup-bg);  color: var(--pickedup-text); }
+.badge--delivered { background: var(--delivered-bg); color: var(--delivered-text); }
+.badge--blocked   { background: #FBE4E2;             color: var(--danger); }
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-box);
+  font: 700 14px/20px var(--font-body);
+}
+.notice[hidden] { display: none; }
+.notice--pending { background: var(--pending-bg);   color: var(--pending-text); }
+.notice--ready   { background: var(--ready-bg);     color: var(--ready-text); }
+.notice--success { background: var(--delivered-bg); color: var(--delivered-text); }
+.notice--error   { background: #FBE4E2;             color: var(--danger); }
+
+/* Placeholder "photos" (real photos come from producers later) */
+.photo { border-radius: 18px; }
+.photo--farm {
+  height: 170px;
+  background: linear-gradient(to right, #8AB870, #6B9952);
+}
+
+/* ---------- 10. Landing page ---------- */
+.landing { display: flex; flex-direction: column; gap: 28px; }
+
+.week-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.week-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--radius-pill);
+}
+.week-step .chip { width: 78px; flex-shrink: 0; padding: 5px 0; }
+.week-step.is-current .chip { box-shadow: 0 0 0 2px var(--aubergine); }
+.week-step.is-current span:last-child { font-weight: 700; }
+
+/* =====================================================================
+   Responsive layout (A1 report, section 5.3)
+   Small  < 768 px   : phones – one column (the base styles above)
+   Medium 768–1279 px: tablets – two columns where useful
+   Large  >= 1280 px : desktops – wider layout, content centred
+   ===================================================================== */
+@media (min-width: 768px) {
+  :root { --page-padding: 32px; }
+
+  .btn { width: auto; min-width: 200px; }
+
+  .landing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .landing__intro .btn { width: 100%; }
+  .photo--farm { height: 260px; }
+}
+
+@media (min-width: 1280px) {
+  .page { padding-top: 40px; }
+  .text-display { font-size: 36px; line-height: 42px; }
+}

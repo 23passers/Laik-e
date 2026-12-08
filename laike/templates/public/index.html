@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{# HF P-01 Home (landing) – Figma node 7:460 #}
+
+{% block title %}The weekly farmers' market, online{% endblock %}
+
+{% block topbar_right %}
+  <a class="pill-link" href="/login">Log in</a>
+{% endblock %}
+
+{% block content %}
+<div class="landing">
+  <section class="landing__intro stack">
+    <!-- Placeholder for a farm photo (decorative, so screen readers skip it) -->
+    <div class="photo photo--farm" aria-hidden="true"></div>
+
+    <h1 class="text-display">The weekly farmers' market, online</h1>
+    <p class="text-body text-muted">
+      Order from several local producers in one basket and pick it all up
+      from one point near you.
+    </p>
+
+    <a class="btn btn--primary" href="/register">Create an account</a>
+    <a class="btn btn--secondary" href="/login">Log in</a>
+  </section>
+
+  <section class="landing__week stack" aria-labelledby="week-heading">
+    <h2 class="text-heading" id="week-heading">How a week works</h2>
+
+    <!-- Filled in by landing.js with the current phase of the week.
+         role="status" makes screen readers announce it when it appears. -->
+    <p class="notice" id="week-status" role="status" hidden></p>
+
+    <ol class="week-steps">
+      <li class="week-step" data-phase="publish">
+        <span class="chip chip--lemon">Mon–Tue</span>
+        <span>Producers publish this week's products</span>
+      </li>
+      <li class="week-step" data-phase="order">
+        <span class="chip chip--lemon">Wed</span>
+        <span>Members order until 23:59</span>
+      </li>
+      <li class="week-step" data-phase="pack">
+        <span class="chip chip--lemon">Thu</span>
+        <span>Producers pack the orders</span>
+      </li>
+      <li class="week-step" data-phase="collect">
+        <span class="chip chip--lemon">Fri</span>
+        <span>Collect at your pick-up point</span>
+      </li>
+    </ol>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/landing.js') }}"></script>
+{% endblock %}

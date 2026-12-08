@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit the phone's width (needed for responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}laik-e{% endblock %} · laik-e</title>
+  <meta name="description" content="laik-e – the weekly farmers' market, online.">
+  <meta name="theme-color" content="#3E1F47">
+
+  <!-- Fonts from the visual design (A1 report, section 3.3) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Keyboard users can jump straight past the top bar (accessibility) -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <button class="icon-button" type="button" id="menu-open"
+              aria-label="Open menu" aria-controls="side-menu" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#menu"></use></svg>
+      </button>
+      <a class="logo" href="/">laik-e</a>
+      <span class="topbar__spacer"></span>
+      {% block topbar_right %}{% endblock %}
+    </div>
+  </header>
+
+  <!-- Side menu (drawer). Hidden until the menu icon is pressed. -->
+  <div class="drawer" id="side-menu" hidden>
+    <nav class="drawer__panel" aria-label="Main menu">
+      <div class="drawer__head">
+        <span class="logo logo--dark">laik-e</span>
+        {% block role_tag %}{% endblock %}
+        <button class="icon-button icon-button--dark drawer__close" type="button"
+                id="menu-close" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#x"></use></svg>
+        </button>
+      </div>
+      <ul class="drawer__list">
+        {% for label, url, icon in menu_items %}
+        <li>
+          <a class="drawer__item" href="{{ url }}"
+             {% if request.path == url %}aria-current="page"{% endif %}>
+            <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg') }}#{{ icon }}"></use></svg>
+            {{ label }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <!-- Tapping the dark area closes the menu (as in the prototype) -->
+    <div class="drawer__backdrop" id="menu-backdrop"></div>
+  </div>
+
+  <main id="main" class="page" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
