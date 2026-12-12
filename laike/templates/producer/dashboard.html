@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{# HF PR-01 Producer Dashboard – Figma node 6:279 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display" id="greeting">Hello</h1>
+
+  <!-- Green when publishing is open (Mon–Tue), amber when it is closed -->
+  <p class="notice" id="publishing-notice" role="status" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#clock"></use></svg>
+    <span id="publishing-text"></span>
+  </p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <ul class="stat-grid stat-grid--two" aria-label="Your numbers">
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#package"></use></svg>
+      <span class="stat-card__number" id="stat-pending">–</span>
+      <span class="text-caption text-muted">Pending orders</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#basket"></use></svg>
+      <span class="stat-card__number" id="stat-products">–</span>
+      <span class="text-caption text-muted">Products listed</span>
+    </li>
+  </ul>
+
+  <div class="button-row">
+    <a class="btn btn--primary" href="/producer/products/new">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#plus"></use></svg>
+      Add product
+    </a>
+    <a class="btn btn--secondary" href="/producer/orders">View pending orders</a>
+  </div>
+
+  <h2 class="text-heading">This week</h2>
+  <p class="text-body text-muted" id="week-empty" hidden>No orders to pack yet this week.</p>
+  <ul class="card-list" id="week-list" aria-label="Products ordered this week"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/producer_dashboard.js') }}"></script>
+{% endblock %}

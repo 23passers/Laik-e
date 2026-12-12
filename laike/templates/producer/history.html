@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{# HF PR-05 Order History – Figma node 6:466 (FR-8) #}
+
+{% block title %}Order history{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Order history</h1>
+
+  <!-- Filter chips: buttons with aria-pressed, so screen readers know
+       which one is selected -->
+  <div class="chip-row" role="group" aria-label="Show">
+    <button class="chip-button" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip-button" type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
+    <button class="chip-button" type="button" data-filter="month" aria-pressed="false">This month</button>
+  </div>
+
+  <p class="text-caption text-muted" id="result-count" aria-live="polite"></p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <ul class="card-list" id="history-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/producer_history.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{# HF PR-03 Add / Edit Product – Figma node 6:373 (FR-3, FR-4, FR-5) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+{% set editing = product_id is not none %}
+
+{% block title %}{{ "Edit product" if editing else "Add product" }}{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<!-- data-product-id is empty when adding, the product's id when editing -->
+<form class="stack" id="product-form" novalidate
+      data-product-id="{{ product_id if editing else '' }}">
+  <a class="text-label link" href="/producer/products">← My products</a>
+  <h1 class="text-display">{{ "Edit product" if editing else "Add product" }}</h1>
+
+  <p class="notice notice--pending" id="closed-notice" role="status" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#clock"></use></svg>
+    Publishing is closed. You can add or change products on Monday and Tuesday.
+  </p>
+
+  <div class="field">
+    <label for="name">Product name</label>
+    <input class="input" id="name" name="name" required maxlength="80" autocomplete="off">
+  </div>
+
+  <div class="field">
+    <label for="category_id">Category</label>
+    <select class="input input--select" id="category_id" name="category_id" required>
+      <option value="">Choose a category</option>
+    </select>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="price">Price (€)</label>
+      <input class="input" id="price" name="price" inputmode="decimal" required
+             placeholder="2.20" aria-describedby="price-hint">
+      <span class="text-caption text-muted" id="price-hint">For one unit.</span>
+    </div>
+    <div class="field">
+      <label for="unit">Unit</label>
+      <select class="input input--select" id="unit" name="unit" required>
+        <option value="kg">kg</option>
+        <option value="piece">piece</option>
+        <option value="bunch">bunch</option>
+        <option value="litre">litre</option>
+        <option value="jar">jar</option>
+        <option value="dozen">dozen</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="stock">Stock available</label>
+    <input class="input" id="stock" name="stock" type="number" inputmode="numeric"
+           min="0" max="100000" step="1" required aria-describedby="stock-hint">
+    <span class="text-caption text-muted" id="stock-hint">How many units you can sell this week.</span>
+  </div>
+
+  <div class="field">
+    <label for="description">Description <span class="text-muted">(optional)</span></label>
+    <textarea class="input input--textarea" id="description" name="description"
+              maxlength="500" rows="3"></textarea>
+  </div>
+
+  <div class="form-error" id="form-error" role="alert" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#ban"></use></svg>
+    <span id="form-error-text"></span>
+  </div>
+
+  <button class="btn btn--primary" type="submit" id="save-button">
+    {{ "Save changes" if editing else "Publish product" }}
+  </button>
+  {% if editing %}
+  <button class="btn btn--secondary" type="button" id="delete-button">Delete product</button>
+  {% endif %}
+</form>
+
+{% if editing %}
+<dialog class="dialog" id="confirm-delete" aria-labelledby="confirm-title">
+  <div class="stack">
+    <h2 class="text-heading text-center" id="confirm-title">Delete this product?</h2>
+    <div class="dialog__facts"><p id="confirm-name"></p></div>
+    <p class="text-body text-muted">Members will no longer see it, and it is removed from their baskets. Orders already placed are not affected.</p>
+    <div class="dialog__actions">
+      <button class="btn btn--secondary" type="button" id="confirm-cancel">Cancel</button>
+      <button class="btn btn--danger" type="button" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</dialog>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/producer_product_form.js') }}"></script>
+{% endblock %}

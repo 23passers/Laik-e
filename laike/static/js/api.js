@@ -74,6 +74,51 @@ const ui = {
     const date = new Date(String(sqliteDate).replace(" ", "T"));
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   },
+
+  // "2026-11-13 10:00:00" -> "Fri 13 Nov"
+  formatDay(sqliteDate) {
+    const date = new Date(String(sqliteDate).replace(" ", "T"));
+    return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  },
+
+  // Prices are stored in cents: 220 -> "€2.20"
+  money(cents) {
+    return `€${(cents / 100).toFixed(2)}`;
+  },
+
+  // How a unit is written after a number: "2 kg", "1 L", "3 jars"
+  unitLabel(unit, quantity) {
+    const names = {
+      kg: ["kg", "kg"], litre: ["L", "L"], piece: ["piece", "pieces"],
+      bunch: ["bunch", "bunches"], jar: ["jar", "jars"], dozen: ["dozen", "dozen"],
+    };
+    const [one, many] = names[unit] || [unit, unit];
+    return quantity === 1 ? one : many;
+  },
+
+  // Order status badge, e.g. PICKED_UP -> "PICKED UP" on lemon
+  orderBadge(status) {
+    return `<span class="badge badge--${status.toLowerCase()}">${escapeHtml(status.replace("_", " "))}</span>`;
+  },
+
+  // "Tomatoes 2 kg · Courgettes 1 kg"
+  itemsLine(items) {
+    return items
+      .map((i) => `${escapeHtml(i.product_name)} ${i.quantity} ${ui.unitLabel(i.unit, i.quantity)}`)
+      .join(" · ");
+  },
+
+  // A coloured circle standing in for a product photo, coloured by category
+  photo(category, size) {
+    const css = String(category || "").toLowerCase().replace(/\s+/g, "-");
+    return `<span class="photo-dot photo-dot--${escapeHtml(css)} ${size ? "photo-dot--" + size : ""}" aria-hidden="true"></span>`;
+  },
+
+  // Shows a message in a notice element, or hides it when the message is empty
+  notice(element, message) {
+    element.textContent = message || "";
+    element.hidden = !message;
+  },
 };
 
 /*

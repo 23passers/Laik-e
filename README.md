@@ -34,6 +34,7 @@ laik-e/
 │   ├── pages.py            routes that return HTML pages
 │   ├── api.py              JSON API: general + accounts (login, register, profile)
 │   ├── api_admin.py        JSON API: administrator (users, block, unblock)
+│   ├── api_producer.py     JSON API: producer (products, pending orders, history)
 │   ├── helpers.py          small shared helpers for the API
 │   ├── templates/          HTML templates (base layout + one per page)
 │   └── static/
@@ -49,7 +50,7 @@ laik-e/
 
 ## Setup
 
-You need **Python 3.10 or newer** (https://www.python.org/downloads/).
+You need **Python 3.9 or newer** (https://www.python.org/downloads/).
 Open a terminal in the `laik-e` folder, then:
 
 ### macOS
@@ -97,6 +98,9 @@ All demo accounts use the password **`Demo1234!`**
 `fake@laik-e.test` is a blocked producer, used to test blocking.
 
 ## Demo mode (testing on any day)
+
+Producers can only add or change products on Monday and Tuesday. On other
+days the Add product form explains this and its button is disabled.
 
 laik-e follows a weekly cycle: producers publish on Monday–Tuesday (FR-5) and
 members order until Wednesday 23:59 (FR-13). To test every feature on any day,

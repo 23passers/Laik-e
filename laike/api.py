@@ -34,6 +34,13 @@ def week():
     return jsonify(schedule.week_status())
 
 
+@bp.get("/categories")
+def categories():
+    """Product categories (the producer form now, the member search later)."""
+    rows = get_db().execute("SELECT id, name FROM categories ORDER BY id").fetchall()
+    return jsonify(categories=[dict(r) for r in rows])
+
+
 # ---------------------------------------------------------------- accounts
 
 @bp.post("/auth/register")

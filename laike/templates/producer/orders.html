@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{# HF PR-04 Pending Orders – Figma nodes 6:414 and 28:278 (FR-6, FR-7) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Pending orders{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Pending orders</h1>
+
+  <p class="notice notice--pending">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#clock"></use></svg>
+    Pack by Thursday · courier comes Friday morning
+  </p>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <p class="notice notice--success" id="action-message" role="status" hidden></p>
+  <p class="text-body text-muted" id="empty" hidden>No pending orders right now.</p>
+
+  <ul class="card-list" id="order-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/producer_orders.js') }}"></script>
+{% endblock %}

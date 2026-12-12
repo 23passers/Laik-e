@@ -46,10 +46,11 @@ def create_app(test_config=None):
     app.before_request(require_json_for_changes)
 
     # Blueprints group related routes together.
-    from . import pages, api, api_admin
-    app.register_blueprint(pages.bp)      # HTML pages
-    app.register_blueprint(api.bp)        # JSON API: general + accounts
-    app.register_blueprint(api_admin.bp)  # JSON API: administrator
+    from . import pages, api, api_admin, api_producer
+    app.register_blueprint(pages.bp)          # HTML pages
+    app.register_blueprint(api.bp)            # JSON API: general + accounts
+    app.register_blueprint(api_admin.bp)      # JSON API: administrator
+    app.register_blueprint(api_producer.bp)   # JSON API: producer
 
     # Values every template can use: the user, their menu and home page.
     from .menus import menu_for

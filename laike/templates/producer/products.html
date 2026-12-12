@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{# HF PR-02 My Products – Figma node 6:331 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}My products{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">My products</h1>
+
+  <a class="btn btn--primary" href="/producer/products/new">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#plus"></use></svg>
+    Add product
+  </a>
+
+  <p class="notice notice--pending" id="closed-notice" role="status" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#clock"></use></svg>
+    Publishing is closed. You can add or change products on Monday and Tuesday.
+  </p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <p class="text-body text-muted" id="empty" hidden>You have no products yet. Add your first one.</p>
+
+  <ul class="card-list" id="product-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/producer_products.js') }}"></script>
+{% endblock %}

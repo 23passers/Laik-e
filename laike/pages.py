@@ -67,6 +67,46 @@ def admin_user_details(user_id):
     return render_template("admin/user_details.html", user_id=user_id)
 
 
+# ------------------------------------------------------- producer pages
+
+@bp.get("/producer")
+@role_required("producer")
+def producer_dashboard():
+    return render_template("producer/dashboard.html")
+
+
+@bp.get("/producer/products")
+@role_required("producer")
+def producer_products():
+    return render_template("producer/products.html")
+
+
+@bp.get("/producer/products/new")
+@role_required("producer")
+def producer_add_product():
+    return render_template("producer/product_form.html", product_id=None)
+
+
+@bp.get("/producer/products/<int:product_id>/edit")
+@role_required("producer")
+def producer_edit_product(product_id):
+    # The page's JavaScript loads the product; the API answers "not found"
+    # if it belongs to another producer.
+    return render_template("producer/product_form.html", product_id=product_id)
+
+
+@bp.get("/producer/orders")
+@role_required("producer")
+def producer_orders():
+    return render_template("producer/orders.html")
+
+
+@bp.get("/producer/history")
+@role_required("producer")
+def producer_history():
+    return render_template("producer/history.html")
+
+
 # ------------------------------------------------- pages built in later steps
 # Until a page is built it shows a "coming soon" placeholder, but it is
 # already protected, so the role rules can be tested for every page now.
@@ -78,11 +118,6 @@ PLACEHOLDERS = {
     "/basket": ("member", "Basket"),
     "/orders": ("member", "My orders"),
     "/favourites": ("member", "Favourites"),
-    "/producer": ("producer", "Dashboard"),
-    "/producer/products": ("producer", "My products"),
-    "/producer/products/new": ("producer", "Add product"),
-    "/producer/orders": ("producer", "Pending orders"),
-    "/producer/history": ("producer", "Order history"),
     "/transporter": ("transporter", "Friday route"),
     "/transporter/ready": ("transporter", "Ready orders"),
     "/transporter/transit": ("transporter", "In transit"),
