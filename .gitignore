@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environment (each computer makes its own)
+.venv/
+venv/
+
+# The database and uploaded photos are created locally, not committed
+instance/
+
+# Editors / operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
