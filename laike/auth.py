@@ -101,7 +101,7 @@ def role_required(*roles):
         @role_required("producer")            -> producers only
         @role_required("member", "admin")     -> members or admins
 
-    Not logged in  -> pages redirect to the login page, the API answers 401.
+    Not logged in  -> pages redirect to the landing page, the API answers 401.
     Wrong role     -> pages show a "not available" page, the API answers 403.
     """
     def decorator(view):
@@ -110,7 +110,9 @@ def role_required(*roles):
             if g.user is None:
                 if _is_api_request():
                     return jsonify(error="Please log in first."), 401
-                return redirect(url_for("pages.login", next=request.path))
+                # Not logged in (or the app was restarted): start again from
+                # the landing page, which has the Log in and Create account buttons.
+                return redirect(url_for("pages.landing"))
 
             if roles and g.user["role"] not in roles:
                 if _is_api_request():

@@ -8,6 +8,7 @@ means the tests can create a fresh app with its own temporary database.
 Run it with:  flask --app laike run --debug --port 5001
 """
 import os
+import secrets
 
 from flask import Flask, g, jsonify, render_template, request
 
@@ -19,8 +20,12 @@ def create_app(test_config=None):
 
     app.config.from_mapping(
         # SECRET_KEY signs the session cookie that remembers who is logged in.
-        # The default is only for development; set LAIKE_SECRET_KEY in production.
-        SECRET_KEY=os.environ.get("LAIKE_SECRET_KEY", "dev-only-change-me"),
+        # If LAIKE_SECRET_KEY is not set, a new random key is made every time
+        # the app starts. Cookies signed with the old key no longer match, so
+        # restarting the app logs everyone out and the app starts again from
+        # the landing page. On a real server, set LAIKE_SECRET_KEY to a fixed
+        # secret so users stay logged in when the server restarts.
+        SECRET_KEY=os.environ.get("LAIKE_SECRET_KEY") or secrets.token_hex(32),
         DATABASE=os.path.join(app.instance_path, "laike.sqlite"),
         # Demo mode switches OFF the weekly rules (FR-5 and FR-13) so the app
         # can be tested on any day. Turn it on with: LAIKE_DEMO_MODE=1

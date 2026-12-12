@@ -145,10 +145,25 @@ def test_registered_password_is_hashed(client, app):
 
 # ---------------------------------------------------------- authorisation
 
-def test_anonymous_user_is_sent_to_login(client):
+def test_anonymous_user_is_sent_to_the_landing_page(client):
     response = client.get("/producer")
     assert response.status_code == 302
-    assert "/login?next=/producer" in response.headers["Location"]
+    assert response.headers["Location"] == "/"
+
+
+def test_restarting_the_app_logs_everyone_out(app):
+    """A new random SECRET_KEY on every start makes old login cookies invalid."""
+    from laike import create_app
+    client = app.test_client()
+    login(client, ACCOUNTS["member"])
+    assert client.get("/member").status_code == 200
+
+    restarted = create_app({"TESTING": True, "DATABASE": app.config["DATABASE"]})
+    cookie = client.get_cookie("session")
+    new_client = restarted.test_client()
+    new_client.set_cookie("session", cookie.value)
+    response = new_client.get("/member")
+    assert response.status_code == 302 and response.headers["Location"] == "/"
 
 
 def test_anonymous_api_call_gets_401(client):

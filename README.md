@@ -128,7 +128,9 @@ pytest
 - **Cross-site scripting:** the JavaScript escapes database text before
   showing it (`escapeHtml` in `static/js/api.js`); Jinja templates escape
   automatically.
-- **Session cookie:** signed with `SECRET_KEY`, `HttpOnly` and `SameSite=Lax`;
+- **Session cookie:** signed with `SECRET_KEY`, `HttpOnly` and `SameSite=Lax`.
+  Without `LAIKE_SECRET_KEY`, a new random key is made at every start, so
+  restarting the app logs everyone out and it opens on the landing page;
   the session is cleared and recreated at login (session fixation).
 - **Authorisation:** every page and API route declares which roles may use it
   (`@role_required`); other roles get 403, visitors are sent to the login page.
