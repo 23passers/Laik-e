@@ -101,15 +101,14 @@ def seed(db):
     add_product(fake, "Vegetables", "Miracle tomatoes", 10, "kg", 999)
 
     # ---- Pick-up points -------------------------------------------------
-    central = db.execute(
-        "INSERT INTO pickup_points (name, address, latitude, longitude)"
-        " VALUES (?, ?, ?, ?)", ("Central", "12 Main St", 37.9838, 23.7275)).lastrowid
-    north = db.execute(
-        "INSERT INTO pickup_points (name, address, latitude, longitude)"
-        " VALUES (?, ?, ?, ?)", ("North", "3 Park Ave", 38.0360, 23.8000)).lastrowid
-    db.execute(
-        "INSERT INTO pickup_points (name, address, latitude, longitude)"
-        " VALUES (?, ?, ?, ?)", ("South", "45 Harbour Rd", 37.9310, 23.7080))
+    def add_pickup(name, address, hours, lat, lon):
+        return db.execute(
+            "INSERT INTO pickup_points (name, address, hours, latitude, longitude)"
+            " VALUES (?, ?, ?, ?, ?)", (name, address, hours, lat, lon)).lastrowid
+
+    central = add_pickup("Central", "Shop, 12 Main St", "Fri 16:00–20:00", 37.9838, 23.7275)
+    north = add_pickup("North", "Kiosk, 3 Park Ave", "Fri 17:00–21:00", 38.0360, 23.8000)
+    add_pickup("Station locker", "Railway station", "Fri–Sat, any time", 37.9930, 23.7210)
 
     # ---- Demo orders in every status -----------------------------------
     # Make sub-order numbers start at #1042, like the Figma design.

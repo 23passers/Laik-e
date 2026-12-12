@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{# HF M-05 Basket – Figma node 4:515 (FR-11) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Your basket{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Your basket</h1>
+
+  <p class="notice" id="deadline" role="status" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#clock"></use></svg>
+    <span id="deadline-text"></span>
+  </p>
+  <p class="notice notice--pending" id="removed" role="status" hidden></p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <div class="stack" id="empty" hidden>
+    <p class="text-body text-muted">Your basket is empty.</p>
+    <a class="btn btn--primary" href="/search">Find products</a>
+  </div>
+
+  <div class="stack" id="basket" hidden>
+    <ul class="card-list card-list--single" id="groups"></ul>
+
+    <p class="notice notice--success" id="split-note">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#circle-check"></use></svg>
+      <span id="split-text"></span>
+    </p>
+
+    <p class="total-line">
+      <span>Total</span>
+      <span id="total"></span>
+    </p>
+    <a class="btn btn--primary" id="checkout-link" href="/checkout">Go to checkout</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_basket.js') }}"></script>
+{% endblock %}

@@ -36,7 +36,7 @@ laik-e/
 │   ├── api.py              JSON API: general + accounts (login, register, profile)
 │   ├── api_admin.py        JSON API: administrator (users, block, unblock)
 │   ├── api_producer.py     JSON API: producer (products, pending orders, history)
-│   ├── api_member.py       JSON API: member (home, search, producer page, map, favourites, basket)
+│   ├── api_member.py       JSON API: member (search, map, basket, checkout, orders, reviews, favourites)
 │   ├── helpers.py          small shared helpers for the API
 │   ├── templates/          HTML templates (base layout + one per page)
 │   └── static/

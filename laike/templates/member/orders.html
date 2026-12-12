@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{# HF M-08 My Orders – Figma node 8:322 (FR-15, FR-20) #}
+
+{% block title %}My orders{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">My orders</h1>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <div class="stack" id="empty" hidden>
+    <p class="text-body text-muted">You have not ordered anything yet.</p>
+    <a class="btn btn--primary" href="/member">Start shopping</a>
+  </div>
+  <ul class="card-list" id="order-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_orders.js') }}"></script>
+{% endblock %}

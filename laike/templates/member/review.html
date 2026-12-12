@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{# HF M-09 Write Review – Figma node 8:372 (FR-16) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Write a review{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<form class="stack" id="review-form" data-producer-id="{{ producer_id }}" novalidate>
+  <a class="text-label link" href="/orders">← My orders</a>
+  <h1 class="text-display" id="review-title">Write a review</h1>
+  <p class="text-caption text-muted" id="order-line"></p>
+
+  <!-- Five radio buttons drawn as stars: works with a keyboard (arrow keys)
+       and screen readers read "4 stars, 4 of 5". -->
+  <fieldset class="star-picker">
+    <legend class="text-label">Your rating</legend>
+    <div class="star-picker__stars">
+      {% for n in range(1, 6) %}
+      <input type="radio" id="star-{{ n }}" name="rating" value="{{ n }}">
+      <label for="star-{{ n }}">
+        <svg class="icon" aria-hidden="true"><use href="{{ icons }}#star"></use></svg>
+        <span class="visually-hidden">{{ n }} star{{ "s" if n > 1 }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="comment">Your review</label>
+    <textarea class="input input--textarea" id="comment" name="comment" rows="5" maxlength="500"
+              placeholder="The tomatoes were…"></textarea>
+  </div>
+
+  <p class="info-box">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#circle-check"></use></svg>
+    Only producers you received an order from can be reviewed.
+  </p>
+
+  <div class="form-error" id="form-error" role="alert" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#ban"></use></svg>
+    <span id="form-error-text"></span>
+  </div>
+  <p class="notice notice--success" id="form-success" role="status" hidden></p>
+
+  <button class="btn btn--primary" type="submit" id="submit-button">Submit review</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/member_review.js') }}"></script>
+{% endblock %}

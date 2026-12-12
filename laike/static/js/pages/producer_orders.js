@@ -24,7 +24,7 @@ function orderCard(o) {
       <span class="text-body">${ui.itemsLine(o.items)}</span>
       <span class="meta-line">
         <svg class="icon icon--sm" aria-hidden="true"><use href="${icons}#pin"></use></svg>
-        ${escapeHtml(o.pickup_name)} pick-up point
+        Pick-up: ${escapeHtml(o.pickup_name)}
       </span>
       ${action}
     </li>`;

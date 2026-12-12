@@ -93,6 +93,42 @@ def member_map():
     return render_template("member/map.html")
 
 
+@bp.get("/basket")
+@role_required("member")
+def member_basket():
+    return render_template("member/basket.html")
+
+
+@bp.get("/checkout")
+@role_required("member")
+def member_checkout():
+    return render_template("member/checkout.html")
+
+
+@bp.get("/orders/<int:order_id>/placed")
+@role_required("member")
+def member_order_placed(order_id):
+    return render_template("member/order_placed.html", order_id=order_id)
+
+
+@bp.get("/orders")
+@role_required("member")
+def member_orders():
+    return render_template("member/orders.html")
+
+
+@bp.get("/producers/<int:producer_id>/review")
+@role_required("member")
+def member_review(producer_id):
+    return render_template("member/review.html", producer_id=producer_id)
+
+
+@bp.get("/favourites")
+@role_required("member")
+def member_favourites():
+    return render_template("member/favourites.html")
+
+
 # ------------------------------------------------------- producer pages
 
 @bp.get("/producer")
@@ -138,9 +174,6 @@ def producer_history():
 # already protected, so the role rules can be tested for every page now.
 # Each entry: url -> (roles allowed, page title)
 PLACEHOLDERS = {
-    "/basket": ("member", "Basket"),
-    "/orders": ("member", "My orders"),
-    "/favourites": ("member", "Favourites"),
     "/transporter": ("transporter", "Friday route"),
     "/transporter/ready": ("transporter", "Ready orders"),
     "/transporter/transit": ("transporter", "In transit"),

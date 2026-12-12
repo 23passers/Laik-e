@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{# HF M-06 Checkout – Figma node 4:596 (FR-12, FR-13) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Checkout{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<form class="stack" id="checkout-form" novalidate>
+  <a class="text-label link" href="/basket">← Back to basket</a>
+  <h1 class="text-display">Checkout</h1>
+
+  <p class="notice notice--pending" id="closed" role="status" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#clock"></use></svg>
+    Ordering is closed for this week. You can order again from Monday.
+  </p>
+
+  <!-- Pick-up points are radio buttons styled as cards (FR-12) -->
+  <fieldset class="choice-list">
+    <legend class="text-heading">Choose a pick-up point</legend>
+    <div class="stack" id="pickup-list"></div>
+  </fieldset>
+
+  <h2 class="text-heading">Payment</h2>
+  <p class="info-box">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#lock"></use></svg>
+    Pay on delivery, cash or card
+  </p>
+
+  <p class="total-line total-line--small">
+    <span id="total-label">Total</span>
+    <span id="total"></span>
+  </p>
+
+  <div class="form-error" id="form-error" role="alert" hidden>
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#ban"></use></svg>
+    <span id="form-error-text"></span>
+  </div>
+
+  <button class="btn btn--primary" type="submit" id="confirm-button">Confirm order</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/member_checkout.js') }}"></script>
+{% endblock %}

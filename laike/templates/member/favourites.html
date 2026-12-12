@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{# HF M-10 Favourites – Figma node 8:413 (FR-14) #}
+
+{% block title %}Favourite producers{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Favourite producers</h1>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <ul class="card-list" id="favourite-list"></ul>
+  <p class="text-body text-muted" id="hint">Tap the heart to remove a producer from your favourites.</p>
+  <div class="stack" id="empty" hidden>
+    <p class="text-body text-muted">No favourites yet. Tap the heart on a producer to keep them here.</p>
+    <a class="btn btn--primary" href="/search?show=producers">Find producers</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_favourites.js') }}"></script>
+{% endblock %}

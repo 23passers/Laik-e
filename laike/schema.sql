@@ -78,6 +78,7 @@ CREATE TABLE pickup_points (
     id        INTEGER PRIMARY KEY AUTOINCREMENT,
     name      TEXT NOT NULL,
     address   TEXT NOT NULL,
+    hours     TEXT,                -- when members can collect, e.g. "Fri 16:00–20:00"
     latitude  REAL,
     longitude REAL
 );

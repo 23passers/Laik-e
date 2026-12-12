@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{# HF M-07 Order Placed – Figma node 4:642 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Order placed{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<div class="stack" id="placed" data-order-id="{{ order_id }}">
+  <svg class="icon success-mark" aria-hidden="true"><use href="{{ icons }}#circle-check"></use></svg>
+  <h1 class="text-display">Order placed!</h1>
+  <p class="text-body text-muted" id="split-text"></p>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <div class="card">
+    <span class="card__row card__row--start">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg>
+      <span class="text-label" id="pickup-name"></span>
+    </span>
+    <span class="text-caption text-muted" id="pickup-details"></span>
+  </div>
+
+  <ul class="card-list card-list--single" id="sub-orders"></ul>
+
+  <p class="text-title" id="pay-line"></p>
+  <p class="text-caption text-muted">Orders are accepted until Wednesday 23:59. Producers pack them on Thursday and they arrive on Friday.</p>
+
+  <a class="btn btn--primary" href="/member">Back to home</a>
+  <a class="btn btn--secondary" href="/orders">View my orders</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/member_order_placed.js') }}"></script>
+{% endblock %}

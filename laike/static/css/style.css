@@ -669,7 +669,100 @@ img { max-width: 100%; display: block; }
 }
 .toast--error { background: var(--danger); color: var(--white); }
 
-/* ---------- 15. Landing page ---------- */
+/* ---------- 15. Basket, checkout, orders, reviews (step 6) ---------- */
+.photo-dot--tiny { width: 32px; height: 32px; }
+.card__row--start { justify-content: flex-start; gap: 10px; }
+
+.basket-items { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.basket-item { display: flex; align-items: center; gap: 10px; }
+.basket-item__price { min-width: 56px; text-align: right; }
+
+/* − 2 + quantity control */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--mist);
+}
+.stepper__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--aubergine);
+  cursor: pointer;
+}
+.stepper__button:disabled { opacity: 0.35; cursor: not-allowed; }
+.stepper__value { min-width: 20px; text-align: center; font: 700 14px/20px var(--font-body); }
+
+.total-line { display: flex; justify-content: space-between; align-items: baseline; font: 800 22px/28px var(--font-heading); }
+.total-line--small span:first-child { font: 600 18px/24px var(--font-heading); }
+
+/* Pick-up points: radio buttons drawn as cards */
+.choice-list { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.choice-list legend { padding: 0; margin-bottom: 16px; }
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--white);
+  cursor: pointer;
+}
+.choice-card input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid #E2D9E5;
+  border-radius: 50%;
+  background: var(--white);
+}
+.choice-card input:checked { border: 6px solid var(--lemon); background: var(--aubergine); box-shadow: 0 0 0 1px var(--aubergine); }
+.choice-card:has(input:checked) { border-color: var(--aubergine); }
+.choice-card input:focus-visible { outline: 3px solid var(--aubergine); outline-offset: 2px; }
+
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-box);
+  background: var(--white);
+  font: 700 14px/20px var(--font-body);
+}
+
+.success-mark { width: 64px; height: 64px; align-self: center; color: var(--leaf); stroke-width: 1.5; }
+
+.button-pair { display: flex; gap: 10px; }
+.button-pair .btn { flex: 1; min-width: 0; }
+
+/* Star rating picker: 5 radio buttons drawn as stars */
+.star-picker { border: 0; margin: 0; padding: 0; }
+.star-picker legend { padding: 0; margin-bottom: 12px; }
+.star-picker__stars { display: flex; gap: 10px; }
+.star-picker input { position: absolute; opacity: 0; pointer-events: none; }
+.star-picker label { cursor: pointer; color: #C9BFCC; }
+.star-picker label .icon { width: 36px; height: 36px; }
+/* Fill every star up to the chosen one: the checked star and all stars
+   before it. ":has" looks ahead to see whether a later star is checked. */
+.star-picker__stars:has(input:checked) label { color: #E5A50A; }
+.star-picker__stars:has(input:checked) label .icon { fill: #E5A50A; }
+.star-picker input:checked ~ input + label { color: #C9BFCC; }
+.star-picker input:checked ~ input + label .icon { fill: none; }
+.star-picker input:focus-visible + label { outline: 3px solid var(--aubergine); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- 16. Landing page ---------- */
 .landing { display: flex; flex-direction: column; gap: 28px; }
 
 .week-steps {
@@ -720,6 +813,7 @@ img { max-width: 100%; display: block; }
   /* minmax(0, 1fr): a column may shrink below its content's width, so a
      long product name wraps instead of pushing the page sideways */
   .card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-list--single { display: flex; }
   .photo--farm { height: 260px; }
 }
 
