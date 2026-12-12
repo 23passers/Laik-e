@@ -114,10 +114,15 @@ const ui = {
       .join(" · ");
   },
 
-  // A coloured circle standing in for a product photo, coloured by category
-  photo(category, size) {
+  // The product or farm photo; without one, a circle coloured by category.
+  // alt="" because the name is always written right next to the picture.
+  photo(category, size, url) {
+    const sizeClass = size ? `photo-dot--${size}` : "";
+    if (url) {
+      return `<img class="photo-dot ${sizeClass}" src="${escapeHtml(url)}" alt="" loading="lazy">`;
+    }
     const css = String(category || "").toLowerCase().replace(/\s+/g, "-");
-    return `<span class="photo-dot photo-dot--${escapeHtml(css)} ${size ? "photo-dot--" + size : ""}" aria-hidden="true"></span>`;
+    return `<span class="photo-dot photo-dot--${escapeHtml(css)} ${sizeClass}" aria-hidden="true"></span>`;
   },
 
   // Shows a message in a notice element, or hides it when the message is empty
@@ -142,6 +147,25 @@ const forms = {
     if (!box) return;
     document.getElementById("form-error-text").textContent = message || "";
     box.hidden = !message;
+  },
+
+  // Reads a chosen photo file as text ("data URL") so it can be sent as JSON.
+  // Quick checks here; the server checks everything again.
+  readPhoto(file) {
+    return new Promise((resolve, reject) => {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        reject(new Error("Please choose a JPG, PNG or WebP photo."));
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        reject(new Error("The photo is too large. Please choose one under 5 MB."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("This file could not be read."));
+      reader.readAsDataURL(file);
+    });
   },
 
   // Disables the button while a request is running, so it is not sent twice

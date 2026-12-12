@@ -19,6 +19,7 @@ points, and administrators keep the platform safe.
 | Fonts     | Bricolage Grotesque, Atkinson Hyperlegible (Google Fonts) |
 | Icons     | Lucide (ISC licence)                                   |
 | Map       | Leaflet 1.9.4 + OpenStreetMap tiles (needs internet)   |
+| Photos    | Pillow (checks, resizes and cleans uploaded photos)    |
 
 ## Project structure
 
@@ -39,6 +40,7 @@ laik-e/
 │   ├── api_member.py       JSON API: member (search, map, basket, checkout, orders, reviews, favourites)
 │   ├── api_transporter.py  JSON API: transporter (ready orders by farm, picked up, delivered)
 │   ├── helpers.py          small shared helpers for the API
+│   ├── images.py           photo uploads: check, resize, remove location data, save
 │   ├── templates/          HTML templates (base layout + one per page)
 │   └── static/
 │       ├── css/style.css   all styles (design tokens from Figma)
@@ -47,6 +49,9 @@ laik-e/
 │       ├── js/member.js    cards, favourite hearts and Add buttons shared by member pages
 │       ├── js/pages/       one script per page
 │       └── img/icons.svg   icon sprite
+├── instance/               made when the app runs, not in Git:
+│   ├── laike.sqlite        the database
+│   └── uploads/            product and farm photos
 ├── tests/                  automated tests (pytest)
 ├── requirements.txt
 └── README.md
@@ -143,6 +148,12 @@ pytest
 - **CSRF:** the API only accepts changes sent as JSON, which other websites
   cannot send with the user's cookie.
 - **Open redirects:** after login, only addresses on laik-e are followed.
+- **Photo uploads:** at most 5 MB; Pillow opens every file to make sure it
+  really is a JPG, PNG or WebP picture (the file name and type the browser
+  sends are not trusted). Each photo is resized to at most 1000 px and saved
+  again as a new JPEG, which removes hidden data such as the GPS position a
+  phone adds. Files get random names, and `/uploads/` only serves names in
+  exactly that form, so no other file on the computer can be reached.
 
 ## Use of generative AI
 

@@ -17,7 +17,9 @@ function stars(rating) {
 function productTile(p) {
   return `
     <li class="product-tile">
-      <span class="product-tile__photo photo-tile photo-tile--${escapeHtml(p.category.toLowerCase().replace(/\s+/g, "-"))}" aria-hidden="true"></span>
+      ${p.photo_url
+        ? `<img class="product-tile__photo photo-tile" src="${escapeHtml(p.photo_url)}" alt="" loading="lazy">`
+        : `<span class="product-tile__photo photo-tile photo-tile--${escapeHtml(p.category.toLowerCase().replace(/\s+/g, "-"))}" aria-hidden="true"></span>`}
       <span class="text-label">${escapeHtml(p.name)}</span>
       <span class="text-caption text-muted">${ui.money(p.price_cents)} / ${ui.unitLabel(p.unit, 1)}</span>
       ${member.addButton(p)}
@@ -40,6 +42,11 @@ async function loadProducer() {
     const p = await api.get(`/api/member/producers/${producerId}`);
     document.title = `${p.name} · laik-e`;
     document.getElementById("producer-name").textContent = p.name;
+    if (p.photo_url) {
+      const banner = document.getElementById("farm-banner");
+      banner.outerHTML = `<img class="photo photo--banner" id="farm-banner" src="${escapeHtml(p.photo_url)}"
+                            alt="Photo of ${escapeHtml(p.farm_name)}">`;
+    }
     document.getElementById("producer-place").innerHTML =
       `${member.icon("pin", "icon--sm")} ${escapeHtml(p.farm_name)}${p.location ? " · " + escapeHtml(p.location) : ""}`;
     document.getElementById("producer-rating").innerHTML = member.rating(p, true);

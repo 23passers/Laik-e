@@ -32,6 +32,9 @@ def create_app(test_config=None):
         DEMO_MODE=os.environ.get("LAIKE_DEMO_MODE", "0") == "1",
         # Session cookie hardening: JavaScript cannot read it (HttpOnly) and the
         # browser will not send it with requests from other sites (SameSite).
+        # Largest request accepted (a 5 MB photo is about 7 MB as text).
+        # Anything bigger is refused before it is even read.
+        MAX_CONTENT_LENGTH=8 * 1024 * 1024,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
     )

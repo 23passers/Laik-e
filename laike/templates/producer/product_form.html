@@ -18,6 +18,20 @@
     Publishing is closed. You can add or change products on Monday and Tuesday.
   </p>
 
+  <!-- Photo (optional). The real file input is hidden; the big dashed box
+       is its label, so tapping the box opens the phone's camera roll. -->
+  <div class="photo-picker">
+    <img class="photo-picker__preview" id="photo-preview" alt="" hidden>
+    <input class="visually-hidden" type="file" id="photo" accept="image/jpeg,image/png,image/webp"
+           aria-describedby="photo-hint">
+    <label class="photo-drop" for="photo">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#plus"></use></svg>
+      <span class="text-label" id="photo-label">Add a photo</span>
+      <span class="text-caption text-muted" id="photo-hint">A clear photo sells better · JPG, PNG or WebP, up to 5 MB</span>
+    </label>
+    <button class="btn btn--secondary btn--small" type="button" id="remove-photo" hidden>Remove photo</button>
+  </div>
+
   <div class="field">
     <label for="name">Product name</label>
     <input class="input" id="name" name="name" required maxlength="80" autocomplete="off">

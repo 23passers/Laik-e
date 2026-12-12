@@ -8,7 +8,7 @@ function productRow(p) {
     : `<span class="text-caption text-muted">${p.stock} ${ui.unitLabel(p.unit, p.stock)} in stock</span>`;
   return `
     <li class="card card--row">
-      ${ui.photo(p.category)}
+      ${ui.photo(p.category, "", p.photo_url)}
       <span class="stack stack--tight card__grow">
         <span class="text-label">${escapeHtml(p.name)}</span>
         <span class="text-title">${ui.money(p.price_cents)} / ${ui.unitLabel(p.unit, 1)}</span>

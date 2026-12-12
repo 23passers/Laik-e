@@ -3,6 +3,15 @@
 
 {% block title %}Profile{% endblock %}
 {% block page_class %}page--narrow{% endblock %}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block head %}
+{% if current_user.role == "producer" %}
+<!-- Leaflet, for the "My farm" map (see map.html for the same library) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endif %}
+{% endblock %}
 
 {% block content %}
 <div class="stack">
@@ -54,10 +63,68 @@
     <button class="btn btn--primary" type="submit">Save changes</button>
   </form>
 
+  {% if current_user.role == "producer" %}
+  <!-- Producers only: the details members see on the producer page and map -->
+  <form class="stack farm-form" id="farm-form" novalidate>
+    <h2 class="text-heading">My farm</h2>
+    <p class="text-body text-muted">Members see this on your page and on the producers map.</p>
+
+    <div class="photo-picker">
+      <img class="photo-picker__preview" id="farm-photo-preview" alt="" hidden>
+      <input class="visually-hidden" type="file" id="farm-photo" accept="image/jpeg,image/png,image/webp"
+             aria-describedby="farm-photo-hint">
+      <label class="photo-drop" for="farm-photo">
+        <svg class="icon" aria-hidden="true"><use href="{{ icons }}#plus"></use></svg>
+        <span class="text-label" id="farm-photo-label">Add a photo of your farm</span>
+        <span class="text-caption text-muted" id="farm-photo-hint">JPG, PNG or WebP, up to 5 MB</span>
+      </label>
+      <button class="btn btn--secondary btn--small" type="button" id="farm-photo-remove" hidden>Remove photo</button>
+    </div>
+
+    <div class="field">
+      <label for="farm_name">Farm name</label>
+      <input class="input" id="farm_name" name="farm_name" required maxlength="80">
+    </div>
+    <div class="field">
+      <label for="location">Village or town</label>
+      <input class="input" id="location" name="location" maxlength="80">
+    </div>
+    <div class="field">
+      <label for="farm_description">About your farm <span class="text-muted">(optional)</span></label>
+      <textarea class="input input--textarea" id="farm_description" name="description" rows="3" maxlength="500"></textarea>
+    </div>
+
+    <fieldset class="stack farm-location">
+      <legend class="text-label">Where is your farm?</legend>
+      <p class="text-caption text-muted" id="map-help">Tap the map to place the pin on your farm, or use your current location.</p>
+      <div class="map map--small" id="farm-map" aria-hidden="true"></div>
+      <p class="notice notice--pending" id="farm-map-offline" hidden>
+        The map could not be loaded. You can still use your current location.
+      </p>
+      <button class="btn btn--secondary" type="button" id="use-location">
+        <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg>
+        Use my current location
+      </button>
+      <p class="text-caption text-muted" id="position-text" aria-live="polite">No position set yet.</p>
+      <input type="hidden" name="latitude" id="latitude">
+      <input type="hidden" name="longitude" id="longitude">
+    </fieldset>
+
+    <p class="notice notice--error" id="farm-error" role="alert" hidden></p>
+    <p class="notice notice--success" id="farm-success" role="status" hidden></p>
+    <button class="btn btn--primary" type="submit" id="farm-save">Save farm details</button>
+  </form>
+  {% endif %}
+
   <button class="btn btn--secondary js-logout" type="button">Log out</button>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/pages/profile.js') }}"></script>
+{% if current_user.role == "producer" %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/pages/producer_farm.js') }}"></script>
+{% endif %}
 {% endblock %}

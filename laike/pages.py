@@ -8,9 +8,10 @@ as the assessment asks.
 
 Every page states which roles may open it with @role_required (FR-2).
 """
-from flask import Blueprint, g, redirect, render_template
+from flask import Blueprint, abort, g, redirect, render_template, send_from_directory
 
 from .auth import home_url, role_required
+from .images import SAFE_NAME, upload_folder
 
 bp = Blueprint("pages", __name__)
 
@@ -36,6 +37,20 @@ def register():
     if g.user:
         return redirect(home_url())
     return render_template("public/register.html")
+
+
+# --------------------------------------------------------- uploaded photos
+
+@bp.get("/uploads/<name>")
+def uploaded_photo(name):
+    """
+    Serves product and farm photos. Only names in the exact form the app
+    creates (32 random hex characters + .jpg) are accepted, so a request
+    like /uploads/../laike.sqlite can never reach another file.
+    """
+    if not SAFE_NAME.match(name):
+        abort(404)
+    return send_from_directory(upload_folder(), name, max_age=7 * 24 * 3600)
 
 
 # ---------------------------------------------------- pages for every role

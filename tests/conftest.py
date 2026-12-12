@@ -16,9 +16,10 @@ from laike.seed import seed
 
 
 @pytest.fixture
-def app():
+def app(tmp_path):
     db_fd, db_path = tempfile.mkstemp()
-    app = create_app({"TESTING": True, "DATABASE": db_path})
+    app = create_app({"TESTING": True, "DATABASE": db_path,
+                      "UPLOAD_FOLDER": str(tmp_path / "uploads")})
 
     with app.app_context():
         init_db()

@@ -35,7 +35,7 @@ const member = {
     const where = p.distance_km != null ? `${p.distance_km} km` : escapeHtml(p.location || "");
     return `
       <li class="card card--row producer-card" data-producer-id="${p.id}">
-        ${ui.photo((p.categories || "").split(",")[0])}
+        ${ui.photo((p.categories || "").split(",")[0], "", p.photo_url)}
         <span class="stack stack--tight card__grow">
           <a class="text-title card__link" href="/producers/${p.id}">${escapeHtml(p.name)}</a>
           <span class="text-caption text-muted">${sells}${where ? " · " + where : ""}</span>
@@ -49,10 +49,10 @@ const member = {
   productRow(p) {
     return `
       <li class="card card--row">
-        ${ui.photo(p.category, "small")}
+        ${ui.photo(p.category, "small", p.photo_url)}
         <span class="stack stack--tight card__grow">
           <span class="text-label">${escapeHtml(p.name)}</span>
-          <a class="text-caption text-muted" href="/producers/${p.producer_id}">${escapeHtml(p.producer_name)} · ${escapeHtml(p.location || "")}</a>
+          <a class="text-caption text-muted card__link" href="/producers/${p.producer_id}">${escapeHtml(p.producer_name)} · ${escapeHtml(p.location || "")}</a>
         </span>
         <span class="price">
           <span class="price__amount">${ui.money(p.price_cents)}</span>

@@ -16,6 +16,7 @@ from . import schedule
 from .auth import role_required
 from .db import get_db
 from .helpers import json_body
+from .images import photo_url
 
 bp = Blueprint("api_member", __name__, url_prefix="/api/member")
 
@@ -47,7 +48,7 @@ def _producer_rows(extra_sql="", params=()):
     logged-in member has them as a favourite.
     """
     sql = f"""
-        SELECT u.id, u.name, pp.farm_name, pp.location, pp.latitude, pp.longitude,
+        SELECT u.id, u.name, pp.farm_name, pp.location, pp.latitude, pp.longitude, pp.photo,
                (SELECT GROUP_CONCAT(name, ', ') FROM (
                     SELECT DISTINCT c.name FROM products p
                       JOIN categories c ON c.id = p.category_id
@@ -62,13 +63,19 @@ def _producer_rows(extra_sql="", params=()):
          WHERE {VISIBLE_PRODUCER} {extra_sql}
          ORDER BY u.name COLLATE NOCASE"""
     rows = get_db().execute(sql, (g.user["id"], *params)).fetchall()
-    return [dict(r, is_favourite=bool(r["is_favourite"])) for r in rows]
+    return [_with_photo(dict(r, is_favourite=bool(r["is_favourite"]))) for r in rows]
+
+
+def _with_photo(data):
+    """Replaces the stored file name with the address the browser loads."""
+    data["photo_url"] = photo_url(data.pop("photo", None))
+    return data
 
 
 def _product_rows(extra_sql="", params=(), order="p.name COLLATE NOCASE", limit=None):
     """Active products of active producers, with producer and category names."""
     sql = f"""
-        SELECT p.id, p.name, p.description, p.price_cents, p.unit, p.stock,
+        SELECT p.id, p.name, p.description, p.price_cents, p.unit, p.stock, p.photo,
                c.id AS category_id, c.name AS category,
                u.id AS producer_id, u.name AS producer_name, pp.location
           FROM products p
@@ -79,7 +86,7 @@ def _product_rows(extra_sql="", params=(), order="p.name COLLATE NOCASE", limit=
          ORDER BY {order}"""
     if limit:
         sql += f" LIMIT {int(limit)}"
-    return [dict(r) for r in get_db().execute(sql, params).fetchall()]
+    return [_with_photo(dict(r)) for r in get_db().execute(sql, params).fetchall()]
 
 
 # ------------------------------------------------------------- home (M-01)

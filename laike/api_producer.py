@@ -13,6 +13,7 @@ from . import schedule
 from .auth import role_required
 from .db import get_db
 from .helpers import json_body, text_field
+from .images import PhotoError, delete_photo, photo_url, save_photo
 
 bp = Blueprint("api_producer", __name__, url_prefix="/api/producer")
 
@@ -78,7 +79,13 @@ def dashboard():
 # ------------------------------------------------------------- products
 
 PRODUCT_COLUMNS = """p.id, p.name, p.description, p.price_cents, p.unit, p.stock,
-                     p.category_id, c.name AS category"""
+                     p.photo, p.category_id, c.name AS category"""
+
+
+def _product_json(row):
+    data = dict(row)
+    data["photo_url"] = photo_url(data.pop("photo"))
+    return data
 
 
 @bp.get("/products")
@@ -90,7 +97,7 @@ def list_products():
             WHERE p.producer_id = ? AND p.is_active = 1
             ORDER BY p.name COLLATE NOCASE""",
         (g.user["id"],)).fetchall()
-    return jsonify(products=[dict(r) for r in rows],
+    return jsonify(products=[_product_json(r) for r in rows],
                    publishing_open=schedule.publishing_open())
 
 
@@ -108,7 +115,7 @@ def get_product(product_id):
     product = _own_product(product_id)
     if product is None:
         return jsonify(error="Product not found."), 404
-    return jsonify(dict(product))
+    return jsonify(_product_json(product))
 
 
 def _read_product_form(data):
@@ -231,6 +238,131 @@ def delete_product(product_id):
     db.execute("DELETE FROM basket_items WHERE product_id = ?", (product_id,))
     db.commit()
     return jsonify(message=f"{product['name']} has been removed.")
+
+
+# ------------------------------------------------------------- product photo
+
+@bp.put("/products/<int:product_id>/photo")
+def set_product_photo(product_id):
+    """Add or replace a product's photo (part of publishing: Mon–Tue, FR-5)."""
+    product = _own_product(product_id)
+    if product is None:
+        return jsonify(error="Product not found."), 404
+    closed = _publishing_closed()
+    if closed:
+        return closed
+    try:
+        name = save_photo(json_body().get("image"))
+    except PhotoError as error:
+        return jsonify(error=str(error)), 400
+
+    db = get_db()
+    db.execute("UPDATE products SET photo = ? WHERE id = ? AND producer_id = ?",
+               (name, product_id, g.user["id"]))
+    db.commit()
+    delete_photo(product["photo"])                 # the old file is no longer needed
+    return jsonify(photo_url=photo_url(name))
+
+
+@bp.delete("/products/<int:product_id>/photo")
+def remove_product_photo(product_id):
+    product = _own_product(product_id)
+    if product is None:
+        return jsonify(error="Product not found."), 404
+    db = get_db()
+    db.execute("UPDATE products SET photo = NULL WHERE id = ? AND producer_id = ?",
+               (product_id, g.user["id"]))
+    db.commit()
+    delete_photo(product["photo"])
+    return jsonify(photo_url=None)
+
+
+# ------------------------------------------------------------- my farm
+
+def _farm():
+    return get_db().execute(
+        """SELECT farm_name, location, description, latitude, longitude, photo
+             FROM producer_profiles WHERE user_id = ?""", (g.user["id"],)).fetchone()
+
+
+@bp.get("/farm")
+def get_farm():
+    """The farm details shown on the producer's page and on the members' map."""
+    farm = _farm()
+    data = dict(farm) if farm else {"farm_name": "", "location": "", "description": "",
+                                    "latitude": None, "longitude": None, "photo": None}
+    data["photo_url"] = photo_url(data.pop("photo"))
+    return jsonify(data)
+
+
+def _coordinate(value, low, high):
+    """A latitude/longitude as a number in range, or None if left empty."""
+    if value in (None, ""):
+        return None
+    number = float(value)                      # ValueError if not a number
+    if not low <= number <= high:
+        raise ValueError
+    return round(number, 6)
+
+
+@bp.put("/farm")
+def update_farm():
+    """Farm name, village, description and the pin on the map (FR-10). Any day."""
+    data = json_body()
+    farm_name = text_field(data, "farm_name", 80)
+    location = text_field(data, "location", 80)
+    description = text_field(data, "description", 500)
+    if len(farm_name) < 2:
+        return jsonify(error="Please enter the name of your farm."), 400
+    try:
+        latitude = _coordinate(data.get("latitude"), -90, 90)
+        longitude = _coordinate(data.get("longitude"), -180, 180)
+    except (TypeError, ValueError):
+        return jsonify(error="The map position is not valid. Please tap the map again."), 400
+    if (latitude is None) != (longitude is None):
+        return jsonify(error="The map position is not valid. Please tap the map again."), 400
+
+    db = get_db()
+    exists = _farm() is not None
+    if exists:
+        db.execute(
+            """UPDATE producer_profiles SET farm_name = ?, location = ?, description = ?,
+                      latitude = ?, longitude = ? WHERE user_id = ?""",
+            (farm_name, location or None, description or None, latitude, longitude, g.user["id"]))
+    else:
+        db.execute(
+            """INSERT INTO producer_profiles (user_id, farm_name, location, description,
+                                              latitude, longitude) VALUES (?, ?, ?, ?, ?, ?)""",
+            (g.user["id"], farm_name, location or None, description or None, latitude, longitude))
+    db.commit()
+    return jsonify(message="Your farm details have been saved.")
+
+
+@bp.put("/farm/photo")
+def set_farm_photo():
+    farm = _farm()
+    if farm is None:
+        return jsonify(error="Please save your farm details first."), 400
+    try:
+        name = save_photo(json_body().get("image"))
+    except PhotoError as error:
+        return jsonify(error=str(error)), 400
+    db = get_db()
+    db.execute("UPDATE producer_profiles SET photo = ? WHERE user_id = ?", (name, g.user["id"]))
+    db.commit()
+    delete_photo(farm["photo"])
+    return jsonify(photo_url=photo_url(name))
+
+
+@bp.delete("/farm/photo")
+def remove_farm_photo():
+    farm = _farm()
+    if farm is not None and farm["photo"]:
+        db = get_db()
+        db.execute("UPDATE producer_profiles SET photo = NULL WHERE user_id = ?", (g.user["id"],))
+        db.commit()
+        delete_photo(farm["photo"])
+    return jsonify(photo_url=None)
 
 
 # ------------------------------------------------------------- orders

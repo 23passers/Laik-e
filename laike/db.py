@@ -64,9 +64,11 @@ def init_db_command():
 @with_appcontext
 def seed_db_command():
     """Create the tables and fill them with demo data."""
+    from .images import delete_all_photos
     from .seed import seed
     init_db()
     seed(get_db())
+    delete_all_photos()          # the new database no longer points to old photos
     click.echo("Database created and filled with demo data.")
 
 

@@ -12,6 +12,7 @@
   --leaf: #2E6B47;        /* success / delivered */
   --mist: #F7F4F8;        /* page background */
   --plum-grey: #5E5862;   /* secondary text */
+  --control-line: #857A8A; /* edges of fields, chips and radio circles */
   --white: #FFFFFF;
   --danger: #B3261E;      /* block user, log out, errors */
 
@@ -318,7 +319,7 @@ img { max-width: 100%; display: block; }
 .input {
   height: 50px;
   padding: 0 16px;
-  border: 2px solid #E2D9E5;            /* "Line" colour in Figma */
+  border: 2px solid var(--control-line);            /* 4:1 contrast, so the field edge is easy to see (WCAG 1.4.11) */
   border-radius: var(--radius-box);
   background: var(--white);
   color: var(--aubergine);
@@ -349,7 +350,7 @@ img { max-width: 100%; display: block; }
   gap: 4px;
   padding: 4px;
   background: var(--white);
-  border: 1.5px solid #E2D9E5;
+  border: 1.5px solid var(--control-line);
   border-radius: var(--radius-pill);
 }
 .segmented__options input {
@@ -439,7 +440,7 @@ img { max-width: 100%; display: block; }
   height: 50px;
   padding: 0 16px;
   background: var(--white);
-  border: 2px solid #E2D9E5;
+  border: 2px solid var(--control-line);
   border-radius: var(--radius-pill);
   color: var(--plum-grey);
 }
@@ -461,7 +462,7 @@ img { max-width: 100%; display: block; }
   -webkit-appearance: none;
   min-height: 40px;
   padding: 8px 32px 8px 14px;
-  border: 1.5px solid #E2D9E5;
+  border: 1.5px solid var(--control-line);
   border-radius: var(--radius-pill);
   background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%233E1F47'/%3E%3C/svg%3E") no-repeat right 14px center;
   color: var(--aubergine);
@@ -554,7 +555,7 @@ img { max-width: 100%; display: block; }
 .chip-button {
   min-height: 40px;
   padding: 8px 14px;
-  border: 1.5px solid #E2D9E5;
+  border: 1.5px solid var(--control-line);
   border-radius: var(--radius-pill);
   background: var(--white);
   color: var(--aubergine);
@@ -724,7 +725,7 @@ img { max-width: 100%; display: block; }
   width: 22px;
   height: 22px;
   margin: 0;
-  border: 2px solid #E2D9E5;
+  border: 2px solid var(--control-line);
   border-radius: 50%;
   background: var(--white);
 }
@@ -781,7 +782,52 @@ code, kbd {
   font-size: 14px;
 }
 
-/* ---------- 17. Landing page ---------- */
+/* ---------- 17. Photos and My farm (step 8) ---------- */
+img.photo-dot, img.photo-tile, img.photo--banner { object-fit: cover; background: var(--mist); }
+img.photo-tile, img.photo--banner { width: 100%; display: block; }
+img.photo--banner { border-radius: 18px; }
+
+.photo-picker { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.photo-picker__preview {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+.photo-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 16px;
+  border: 2px dashed var(--control-line);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  text-align: center;
+  cursor: pointer;
+}
+.photo-drop .icon { width: 28px; height: 28px; }
+.photo-drop:hover { border-color: var(--aubergine); }
+/* The real file input is hidden, so show its keyboard focus on the box */
+.photo-picker input:focus-visible + .photo-drop { outline: 3px solid var(--aubergine); outline-offset: 2px; }
+.photo-picker .btn--small { align-self: flex-start; }
+
+.farm-form { margin-top: 16px; padding-top: 24px; border-top: 2px solid #E2D9E5; }
+.farm-location { border: 0; margin: 0; padding: 0; }
+.farm-location legend { padding: 0; margin-bottom: 8px; }
+.map--small { height: 300px; }
+
+/* Text links that stand on their own get a taller tap area (WCAG 2.5.8:
+   at least 24×24 px). The padding is cancelled by a negative margin, so
+   the layout does not move — only the area you can tap grows. */
+a.link, a.card__link {
+  display: inline-block;
+  padding-block: 6px;
+  margin-block: -6px;
+}
+
+/* ---------- 18. Landing page ---------- */
 .landing { display: flex; flex-direction: column; gap: 28px; }
 
 .week-steps {
