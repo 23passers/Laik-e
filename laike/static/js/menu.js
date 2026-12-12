@@ -16,6 +16,14 @@ document.querySelectorAll(".js-logout").forEach((button) => {
   });
 });
 
+// Members: show the real number of items in the basket in the top bar
+const basketCount = document.getElementById("basket-count");
+if (basketCount) {
+  api.get("/api/member/basket/count")
+    .then((data) => { basketCount.textContent = data.count; })
+    .catch(() => { /* keep the 0; the basket page will show any problem */ });
+}
+
 (function () {
   const drawer = document.getElementById("side-menu");
   const openBtn = document.getElementById("menu-open");

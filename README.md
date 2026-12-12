@@ -18,6 +18,7 @@ points, and administrators keep the platform safe.
 | Testing   | pytest                                                 |
 | Fonts     | Bricolage Grotesque, Atkinson Hyperlegible (Google Fonts) |
 | Icons     | Lucide (ISC licence)                                   |
+| Map       | Leaflet 1.9.4 + OpenStreetMap tiles (needs internet)   |
 
 ## Project structure
 
@@ -35,12 +36,14 @@ laik-e/
 │   ├── api.py              JSON API: general + accounts (login, register, profile)
 │   ├── api_admin.py        JSON API: administrator (users, block, unblock)
 │   ├── api_producer.py     JSON API: producer (products, pending orders, history)
+│   ├── api_member.py       JSON API: member (home, search, producer page, map, favourites, basket)
 │   ├── helpers.py          small shared helpers for the API
 │   ├── templates/          HTML templates (base layout + one per page)
 │   └── static/
 │       ├── css/style.css   all styles (design tokens from Figma)
 │       ├── js/api.js       fetch helpers used by every page
-│       ├── js/menu.js      opens/closes the side menu
+│       ├── js/menu.js      opens/closes the side menu, basket counter
+│       ├── js/member.js    cards, favourite hearts and Add buttons shared by member pages
 │       ├── js/pages/       one script per page
 │       └── img/icons.svg   icon sprite
 ├── tests/                  automated tests (pytest)

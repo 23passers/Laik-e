@@ -67,6 +67,32 @@ def admin_user_details(user_id):
     return render_template("admin/user_details.html", user_id=user_id)
 
 
+# --------------------------------------------------------- member pages
+
+@bp.get("/member")
+@role_required("member")
+def member_home():
+    return render_template("member/home.html")
+
+
+@bp.get("/search")
+@role_required("member")
+def member_search():
+    return render_template("member/search.html")
+
+
+@bp.get("/producers/<int:producer_id>")
+@role_required("member")
+def member_producer_page(producer_id):
+    return render_template("member/producer.html", producer_id=producer_id)
+
+
+@bp.get("/map")
+@role_required("member")
+def member_map():
+    return render_template("member/map.html")
+
+
 # ------------------------------------------------------- producer pages
 
 @bp.get("/producer")
@@ -112,9 +138,6 @@ def producer_history():
 # already protected, so the role rules can be tested for every page now.
 # Each entry: url -> (roles allowed, page title)
 PLACEHOLDERS = {
-    "/member": ("member", "Home"),
-    "/search": ("member", "Search"),
-    "/map": ("member", "Producers map"),
     "/basket": ("member", "Basket"),
     "/orders": ("member", "My orders"),
     "/favourites": ("member", "Favourites"),

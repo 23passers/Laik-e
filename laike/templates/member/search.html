@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{# HF M-02 Search Results – Figma node 4:360 (FR-9) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="visually-hidden">Search products and producers</h1>
+
+  <form class="stack" id="search-form" role="search" onsubmit="return false">
+    <div class="search-field">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#search"></use></svg>
+      <label class="visually-hidden" for="q">Search products and producers</label>
+      <input id="q" name="q" type="search" placeholder="Search tomatoes, honey, farmers…"
+             maxlength="80" autocomplete="off">
+    </div>
+
+    <div class="chip-row" id="category-chips" role="group" aria-label="Category"></div>
+
+    <!-- Products / Producers switch (radio buttons, like the register page) -->
+    <fieldset class="segmented">
+      <legend class="visually-hidden">Show</legend>
+      <div class="segmented__options">
+        <input type="radio" id="show-products" name="show" value="products" checked>
+        <label for="show-products">Products</label>
+        <input type="radio" id="show-producers" name="show" value="producers">
+        <label for="show-producers">Producers</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <p class="text-caption text-muted" id="result-count" aria-live="polite"></p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <ul class="card-list" id="results"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_search.js') }}"></script>
+{% endblock %}

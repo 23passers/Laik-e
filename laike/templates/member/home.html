@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{# HF M-01 Member Home – Figma node 4:278 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Fresh this week{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <!-- Green dot while orders are open, red when they are closed (FR-13) -->
+  <p class="status-line" id="order-status" role="status" hidden>
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="order-status-text"></span>
+  </p>
+
+  <h1 class="text-display">Fresh this week</h1>
+
+  <!-- A normal form: pressing Enter opens /search?q=... -->
+  <form class="search-field" action="/search" method="get" role="search">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#search"></use></svg>
+    <label class="visually-hidden" for="q">Search products and producers</label>
+    <input id="q" name="q" type="search" placeholder="Search tomatoes, honey, farmers…" maxlength="80">
+  </form>
+
+  <nav class="chip-row" id="category-chips" aria-label="Browse by category"></nav>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <div class="section-head">
+    <h2 class="text-heading">Producers</h2>
+    <a class="text-label link" href="/map">View map</a>
+  </div>
+  <ul class="card-list" id="producer-list"></ul>
+
+  <h2 class="text-heading">Popular this week</h2>
+  <ul class="card-list" id="popular-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_home.js') }}"></script>
+{% endblock %}

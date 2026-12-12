@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{# HF M-03 Producer Page – Figma node 4:427 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Producer{% endblock %}
+
+{% block content %}
+<div class="stack" id="producer-page" data-producer-id="{{ producer_id }}">
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <div class="stack" id="producer" hidden>
+    <div class="photo photo--farm photo--banner" aria-hidden="true"></div>
+    <h1 class="text-display" id="producer-name"></h1>
+    <p class="meta-line" id="producer-place"></p>
+    <p id="producer-rating"></p>
+    <p class="text-body" id="producer-description" hidden></p>
+
+    <!-- The wide favourite button (FR-14) -->
+    <button class="btn btn--secondary js-favourite" type="button" id="favourite-button"
+            data-wide="true" aria-pressed="false">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#heart"></use></svg>
+      <span class="js-label">Add to favourites</span>
+    </button>
+
+    <h2 class="text-heading">This week's products</h2>
+    <p class="text-body text-muted" id="no-products" hidden>No products this week.</p>
+    <ul class="product-grid" id="product-grid"></ul>
+
+    <h2 class="text-heading">Reviews</h2>
+    <p class="text-body text-muted" id="no-reviews" hidden>No reviews yet.</p>
+    <ul class="card-list" id="review-list"></ul>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_producer.js') }}"></script>
+{% endblock %}

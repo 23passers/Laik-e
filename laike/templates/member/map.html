@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{# HF M-04 Producers Map – Figma node 8:277 (FR-10) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Producers map{% endblock %}
+
+{% block head %}
+<!-- Leaflet: a small, free map library (about 40 KB, NFR-2). The map tiles
+     come from OpenStreetMap. "integrity" makes the browser refuse the file
+     if the CDN ever serves something different from the official release. -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Producers map</h1>
+
+  <form class="search-field" id="map-search" role="search" onsubmit="return false">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#search"></use></svg>
+    <label class="visually-hidden" for="place">Search a town, village or farm</label>
+    <input id="place" type="search" placeholder="Search a town, village or farm" autocomplete="off">
+  </form>
+
+  <!-- The map itself is for sighted mouse/touch users; the same producers
+       are listed below it, so keyboard and screen reader users miss nothing. -->
+  <div class="map" id="map" aria-hidden="true"></div>
+  <p class="notice notice--pending" id="map-offline" hidden>
+    The map could not be loaded. Check your internet connection. The producers are listed below.
+  </p>
+
+  <button class="btn btn--secondary" type="button" id="locate-button">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg>
+    Show my location and distances
+  </button>
+  <p class="text-caption text-muted" id="locate-status" role="status"></p>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <ul class="card-list" id="map-list" aria-label="Producers on the map"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/member.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages/member_map.js') }}"></script>
+{% endblock %}
