@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{# HF TR-02 Ready Orders – Figma node 6:569 (FR-17, FR-18) #}
+
+{% block title %}Ready orders{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Ready orders</h1>
+  <p class="text-caption text-muted">Grouped by farm. Each order shows the pick-up point it goes to.</p>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <p class="notice notice--success" id="action-message" role="status" hidden></p>
+  <p class="text-body text-muted" id="empty" hidden>No orders are ready yet. Producers mark orders as ready when they have packed them.</p>
+
+  <ul class="card-list" id="farm-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/transporter_ready.js') }}"></script>
+{% endblock %}

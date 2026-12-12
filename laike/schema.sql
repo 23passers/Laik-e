@@ -163,3 +163,8 @@ CREATE INDEX idx_products_category  ON products(category_id);
 CREATE INDEX idx_orders_member      ON orders(member_id);
 CREATE INDEX idx_suborders_producer ON sub_orders(producer_id, status);
 CREATE INDEX idx_suborders_status   ON sub_orders(status);
+
+-- The version of this structure. db.py checks it, so running new code on an
+-- old database gives a clear message instead of an error. Raise it together
+-- with SCHEMA_VERSION in db.py whenever this file changes.
+PRAGMA user_version = 7;

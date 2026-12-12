@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{# HF TR-03 Order Details – Figma node 6:619 (FR-18, FR-19) #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Order details{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+
+{% block content %}
+<div class="stack" id="order-page" data-order-id="{{ sub_order_id }}">
+  <a class="text-label link" href="/transporter/ready">← Ready orders</a>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <div class="stack" id="order" hidden>
+    <h1 class="text-display" id="order-title"></h1>
+    <span id="order-badge"></span>
+
+    <dl class="info-list">
+      <div class="info-card">
+        <dt><svg class="icon icon--sm" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg> Collect from</dt>
+        <dd id="collect-from"></dd>
+      </div>
+      <div class="info-card">
+        <dt><svg class="icon icon--sm" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg> Deliver to</dt>
+        <dd id="deliver-to"></dd>
+      </div>
+      <div class="info-card">
+        <dt><svg class="icon icon--sm" aria-hidden="true"><use href="{{ icons }}#package"></use></svg> Contents</dt>
+        <dd id="contents"></dd>
+      </div>
+    </dl>
+
+    <p class="notice notice--success" id="action-message" role="status" hidden></p>
+    <!-- Extra-large button, easy to tap in the van or with gloves (design note) -->
+    <button class="btn btn--primary btn--huge" type="button" id="action-button" hidden></button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/transporter_order.js') }}"></script>
+{% endblock %}

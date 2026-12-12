@@ -37,6 +37,7 @@ laik-e/
 │   ├── api_admin.py        JSON API: administrator (users, block, unblock)
 │   ├── api_producer.py     JSON API: producer (products, pending orders, history)
 │   ├── api_member.py       JSON API: member (search, map, basket, checkout, orders, reviews, favourites)
+│   ├── api_transporter.py  JSON API: transporter (ready orders by farm, picked up, delivered)
 │   ├── helpers.py          small shared helpers for the API
 │   ├── templates/          HTML templates (base layout + one per page)
 │   └── static/
@@ -85,6 +86,9 @@ Next time you only need to activate the environment (`source .venv/bin/activate`
 or `.venv\Scripts\Activate.ps1`) and run `flask --app laike run --debug --port 5001`.
 
 `flask --app laike seed-db` deletes all data and recreates the demo data.
+If the app says **"The database is out of date"**, the code has a newer
+database structure than your database file: stop the app, run
+`flask --app laike seed-db` and start it again.
 `flask --app laike init-db` creates empty tables instead.
 
 ## Demo accounts

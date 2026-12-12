@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{# HF TR-04 In Transit – Figma nodes 6:659 and 28:338 (FR-19) #}
+
+{% block title %}In transit{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">In transit</h1>
+  <p class="text-caption text-muted">Grouped by pick-up point</p>
+
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+  <p class="notice notice--success" id="action-message" role="status" hidden></p>
+  <p class="text-body text-muted" id="empty" hidden>Nothing in the van. Pick up ready orders first.</p>
+
+  <ul class="card-list" id="point-list"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/transporter_transit.js') }}"></script>
+{% endblock %}

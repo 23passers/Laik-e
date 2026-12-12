@@ -169,26 +169,27 @@ def producer_history():
     return render_template("producer/history.html")
 
 
-# ------------------------------------------------- pages built in later steps
-# Until a page is built it shows a "coming soon" placeholder, but it is
-# already protected, so the role rules can be tested for every page now.
-# Each entry: url -> (roles allowed, page title)
-PLACEHOLDERS = {
-    "/transporter": ("transporter", "Friday route"),
-    "/transporter/ready": ("transporter", "Ready orders"),
-    "/transporter/transit": ("transporter", "In transit"),
-}
+# ---------------------------------------------------- transporter pages
+
+@bp.get("/transporter")
+@role_required("transporter")
+def transporter_route():
+    return render_template("transporter/route.html")
 
 
-def _make_placeholder(title):
-    def view():
-        return render_template("shared/coming_soon.html", title=title)
-    return view
+@bp.get("/transporter/ready")
+@role_required("transporter")
+def transporter_ready():
+    return render_template("transporter/ready.html")
 
 
-for _url, (_role, _title) in PLACEHOLDERS.items():
-    bp.add_url_rule(
-        _url,
-        endpoint="placeholder_" + _url.strip("/").replace("/", "_"),
-        view_func=role_required(_role)(_make_placeholder(_title)),
-    )
+@bp.get("/transporter/orders/<int:sub_order_id>")
+@role_required("transporter")
+def transporter_order(sub_order_id):
+    return render_template("transporter/order.html", sub_order_id=sub_order_id)
+
+
+@bp.get("/transporter/transit")
+@role_required("transporter")
+def transporter_transit():
+    return render_template("transporter/transit.html")

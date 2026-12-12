@@ -762,7 +762,26 @@ img { max-width: 100%; display: block; }
 .star-picker input:checked ~ input + label .icon { fill: none; }
 .star-picker input:focus-visible + label { outline: 3px solid var(--aubergine); outline-offset: 2px; border-radius: 6px; }
 
-/* ---------- 16. Landing page ---------- */
+/* ---------- 16. Transporter screens (step 7) ---------- */
+/* Bigger buttons for use in the van, with gloves (design note on TR-03) */
+.btn--large { min-height: 60px; }
+.btn--huge { min-height: 68px; font-size: 16px; }
+
+.order-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.order-rows .card__row { min-height: 44px; }
+.info-card dt { display: flex; align-items: center; gap: 6px; }
+
+/* "Database out of date" page */
+.steps-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+code, kbd {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--white);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+/* ---------- 17. Landing page ---------- */
 .landing { display: flex; flex-direction: column; gap: 28px; }
 
 .week-steps {

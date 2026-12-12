@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{# HF TR-01 Transporter Home – Figma node 6:513 #}
+{% set icons = url_for('static', filename='img/icons.svg') %}
+
+{% block title %}Friday route{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <h1 class="text-display">Friday route</h1>
+
+  <p class="info-box">
+    <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#truck"></use></svg>
+    <span id="driver">Driver</span>
+  </p>
+  <p class="notice notice--error" id="load-error" role="alert" hidden></p>
+
+  <ul class="stat-grid" aria-label="Today's route in numbers">
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#package"></use></svg>
+      <span class="stat-card__number" id="stat-ready">–</span>
+      <span class="text-caption text-muted">Ready orders</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg>
+      <span class="stat-card__number" id="stat-farms">–</span>
+      <span class="text-caption text-muted">Farms</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#truck"></use></svg>
+      <span class="stat-card__number" id="stat-transit">–</span>
+      <span class="text-caption text-muted">In transit</span>
+    </li>
+    <li class="stat-card">
+      <svg class="icon" aria-hidden="true"><use href="{{ icons }}#pin"></use></svg>
+      <span class="stat-card__number" id="stat-points">–</span>
+      <span class="text-caption text-muted">Pick-up points</span>
+    </li>
+  </ul>
+
+  <div class="button-row">
+    <a class="btn btn--primary btn--large" href="/transporter/ready">
+      <svg class="icon icon--md" aria-hidden="true"><use href="{{ icons }}#package"></use></svg>
+      View ready orders
+    </a>
+    <a class="btn btn--secondary" href="/transporter/transit">View in transit</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/transporter_route.js') }}"></script>
+{% endblock %}

@@ -17,8 +17,17 @@ so input such as  ' OR 1=1 --  cannot change the query.
 import sqlite3
 
 import click
-from flask import current_app, g
+from flask import current_app, g, jsonify, render_template, request
 from flask.cli import with_appcontext
+
+# The version of the database structure that this code expects.
+# schema.sql stores the same number in the database ("PRAGMA user_version").
+# Whenever schema.sql changes, both numbers go up together, so the app can
+# tell when someone runs new code on an old database.
+SCHEMA_VERSION = 7
+
+OUTDATED_MESSAGE = ("The database is out of date or missing. Stop the app (Ctrl+C), "
+                    "run:  flask --app laike seed-db  and start the app again.")
 
 
 def get_db():
@@ -61,7 +70,34 @@ def seed_db_command():
     click.echo("Database created and filled with demo data.")
 
 
+def database_is_current():
+    version = get_db().execute("PRAGMA user_version").fetchone()[0]
+    return version == SCHEMA_VERSION
+
+
+def check_database():
+    """
+    Runs before every request until the database is found to be current.
+    Without it, an old database makes the app fail with a vague
+    "error 500" (for example "no such column: hours"). With it, both the
+    Terminal and the browser say exactly what to do.
+    """
+    if current_app.config.get("DATABASE_OK"):
+        return None
+    if database_is_current():
+        current_app.config["DATABASE_OK"] = True
+        return None
+
+    current_app.logger.warning(OUTDATED_MESSAGE)
+    if request.path.startswith("/static/"):
+        return None
+    if request.path.startswith("/api/"):
+        return jsonify(error=OUTDATED_MESSAGE), 503
+    return render_template("errors/database.html", message=OUTDATED_MESSAGE), 503
+
+
 def init_app(app):
+    app.before_request(check_database)
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
     app.cli.add_command(seed_db_command)

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{# Shown when the database is older than the code (see check_database in db.py) #}
+
+{% block title %}Database out of date{% endblock %}
+{% block topbar %}{% endblock %}
+
+{% block content %}
+<div class="stack page--narrow">
+  <h1 class="text-display">The database needs updating</h1>
+  <p class="text-body">The app has been updated, but the database still has the old structure.</p>
+  <ol class="text-body steps-list">
+    <li>Stop the app in Terminal with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+    <li>Run <code>flask --app laike seed-db</code></li>
+    <li>Start the app again and reload this page.</li>
+  </ol>
+  <p class="text-caption text-muted">Note: this resets the demo data.</p>
+</div>
+{% endblock %}

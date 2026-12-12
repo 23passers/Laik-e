@@ -5,7 +5,7 @@ Tests for authentication and authorisation
 import pytest
 
 from laike.db import get_db
-from laike.pages import PLACEHOLDERS
+from laike.menus import MENUS
 from laike.seed import DEMO_PASSWORD
 
 ACCOUNTS = {
@@ -170,11 +170,15 @@ def test_anonymous_api_call_gets_401(client):
     assert client.get("/api/me").status_code == 401
 
 
-@pytest.mark.parametrize("url,rule", PLACEHOLDERS.items())
+# Every page in every role's menu (except Profile, which all roles share)
+ROLE_PAGES = [(url, role) for role in ACCOUNTS for _label, url, _icon in MENUS[role]
+              if url != "/profile"]
+
+
+@pytest.mark.parametrize("url,allowed_role", ROLE_PAGES)
 @pytest.mark.parametrize("role,email", ACCOUNTS.items())
-def test_every_page_is_only_open_to_its_role(client, url, rule, role, email):
+def test_every_page_is_only_open_to_its_role(client, url, allowed_role, role, email):
     """FR-2: each role can only open its own pages."""
-    allowed_role = rule[0]
     login(client, email)
     expected = 200 if role == allowed_role else 403
     assert client.get(url).status_code == expected
@@ -191,7 +195,7 @@ def test_menu_shows_only_own_role(client, role, email):
     """U-1: the menu only contains the pages of the user's role."""
     login(client, email)
     html = client.get("/profile").get_data(as_text=True)
-    for url, (owner, _title) in PLACEHOLDERS.items():
+    for url, owner in ROLE_PAGES:
         link = f'href="{url}"'
         if owner != role:
             assert link not in html
