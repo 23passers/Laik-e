@@ -249,7 +249,7 @@ def _orders(statuses, month_only=False):
                WHERE so.producer_id = ? AND so.status IN ({placeholders})"""
     params = [g.user["id"], *statuses]
     if month_only:
-        sql += " AND strftime('%Y-%m', o.created_at) = strftime('%Y-%m', 'now', 'localtime')"
+        sql += " AND strftime('%Y-%m', o.created_at) = strftime('%Y-%m', 'now')"
     sql += " ORDER BY o.created_at DESC, so.id DESC"
 
     result = []

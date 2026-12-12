@@ -11,7 +11,7 @@ All demo accounts use the same password:  Demo1234!
 
 The ".test" domain is reserved for testing, so these can never be real emails.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from .auth import hash_password
 
@@ -19,8 +19,12 @@ DEMO_PASSWORD = "Demo1234!"
 
 
 def _ago(days, hour=10):
-    """A timestamp 'days' days ago, in SQLite's format."""
-    t = (datetime.now() - timedelta(days=days)).replace(
+    """
+    A timestamp 'days' days ago, in SQLite's format and in UTC, the same
+    time zone SQLite's CURRENT_TIMESTAMP uses. The browser converts UTC
+    to the user's local time when it shows a date.
+    """
+    t = (datetime.now(timezone.utc) - timedelta(days=days)).replace(
         hour=hour, minute=0, second=0, microsecond=0)
     return t.strftime("%Y-%m-%d %H:%M:%S")
 

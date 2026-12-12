@@ -69,16 +69,22 @@ const ui = {
     return `<span class="badge ${css}">${escapeHtml(status)}</span>`;
   },
 
+  // The database stores times in UTC ("2026-11-02 10:00:00").
+  // Adding "Z" tells JavaScript it is UTC, so it shows the user's local time.
+  parseDate(sqliteDate) {
+    return new Date(String(sqliteDate).replace(" ", "T") + "Z");
+  },
+
   // "2026-11-02 10:00:00" -> "2 Nov 2026"
   formatDate(sqliteDate) {
-    const date = new Date(String(sqliteDate).replace(" ", "T"));
-    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    return ui.parseDate(sqliteDate)
+      .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   },
 
   // "2026-11-13 10:00:00" -> "Fri 13 Nov"
   formatDay(sqliteDate) {
-    const date = new Date(String(sqliteDate).replace(" ", "T"));
-    return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+    return ui.parseDate(sqliteDate)
+      .toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
   },
 
   // Prices are stored in cents: 220 -> "€2.20"
