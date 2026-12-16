@@ -52,7 +52,8 @@ laik-e/
 ├── instance/               made when the app runs, not in Git:
 │   ├── laike.sqlite        the database
 │   └── uploads/            product and farm photos
-├── tests/                  automated tests (pytest)
+├── tests/                  automated backend tests (pytest)
+├── e2e/                    optional browser tests (pytest + Playwright)
 ├── requirements.txt
 └── README.md
 ```
@@ -128,6 +129,25 @@ With the environment activated:
 ```bash
 pytest
 ```
+
+This runs the 298 backend tests in `tests/` (about two minutes). Each test
+uses its own temporary database, so your demo data is not touched.
+
+### Browser tests (optional)
+
+The `e2e/` folder has 27 tests that open the app in a real Chromium browser
+and click through it like a user: the four flows of the A1 prototype, adding
+a product, favourites and reviews, role menus, an XSS check, keyboard-only
+login, and a layout check of every page at 320, 375, 768 and 1280 px.
+They need Playwright (about 150 MB for the browser):
+
+```bash
+pip install playwright
+playwright install chromium
+pytest e2e
+```
+
+They start their own laik-e server with a temporary database.
 
 ## Security
 
